@@ -34,10 +34,12 @@ type FinetuningListEventsRequest struct {
 }
 
 func (f *FinetuningListEventsRequest) require(field *big.Int) {
-	if f.explicitFields == nil {
-		f.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if f.explicitFields != nil {
+		next.Set(f.explicitFields)
 	}
-	f.explicitFields.Or(f.explicitFields, field)
+	next.Or(next, field)
+	f.explicitFields = next
 }
 
 // SetPageSize sets the PageSize field and marks it as non-optional;
@@ -86,10 +88,12 @@ type FinetuningListFinetunedModelsRequest struct {
 }
 
 func (f *FinetuningListFinetunedModelsRequest) require(field *big.Int) {
-	if f.explicitFields == nil {
-		f.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if f.explicitFields != nil {
+		next.Set(f.explicitFields)
 	}
-	f.explicitFields.Or(f.explicitFields, field)
+	next.Or(next, field)
+	f.explicitFields = next
 }
 
 // SetPageSize sets the PageSize field and marks it as non-optional;
@@ -130,10 +134,12 @@ type FinetuningListTrainingStepMetricsRequest struct {
 }
 
 func (f *FinetuningListTrainingStepMetricsRequest) require(field *big.Int) {
-	if f.explicitFields == nil {
-		f.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if f.explicitFields != nil {
+		next.Set(f.explicitFields)
 	}
-	f.explicitFields.Or(f.explicitFields, field)
+	next.Or(next, field)
+	f.explicitFields = next
 }
 
 // SetPageSize sets the PageSize field and marks it as non-optional;
@@ -166,10 +172,12 @@ type FinetuningUpdateFinetunedModelRequest struct {
 }
 
 func (f *FinetuningUpdateFinetunedModelRequest) require(field *big.Int) {
-	if f.explicitFields == nil {
-		f.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if f.explicitFields != nil {
+		next.Set(f.explicitFields)
 	}
-	f.explicitFields.Or(f.explicitFields, field)
+	next.Or(next, field)
+	f.explicitFields = next
 }
 
 // SetName sets the Name field and marks it as non-optional;

@@ -30,14 +30,22 @@ func NewClient(options *core.RequestOptions) *Client {
 		baseURL:         options.BaseURL,
 		caller: internal.NewCaller(
 			&internal.CallerParams{
-				Client:      options.HTTPClient,
-				MaxAttempts: options.MaxAttempts,
+				Client:         options.HTTPClient,
+				MaxAttempts:    options.MaxAttempts,
+				DisableRetries: options.DisableRetries,
 			},
 		),
 	}
 }
 
 // Returns the details of a model, provided its name.
+//
+// Example:
+//
+//	_, err := client.Models.Get(
+//	    context.TODO(),
+//	    "command-a-03-2025",
+//	)
 func (c *Client) Get(
 	ctx context.Context,
 	model string,
@@ -55,6 +63,25 @@ func (c *Client) Get(
 }
 
 // Returns a list of models available for use.
+//
+// Example:
+//
+//	request := &v2.ModelsListRequest{
+//	    PageSize: v2.Float64(
+//	        1.1,
+//	    ),
+//	    PageToken: v2.String(
+//	        "page_token",
+//	    ),
+//	    Endpoint: v2.CompatibleEndpointChat.Ptr(),
+//	    DefaultOnly: v2.Bool(
+//	        true,
+//	    ),
+//	}
+//	_, err := client.Models.List(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) List(
 	ctx context.Context,
 	request *v2.ModelsListRequest,

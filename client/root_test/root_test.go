@@ -21,7 +21,7 @@ func VerifyRequestCount(
 	testId string,
 	method string,
 	urlPath string,
-	queryParams map[string]string,
+	queryParams map[string]any,
 	expected int,
 ) {
 	wiremockURL := os.Getenv("WIREMOCK_URL")
@@ -46,9 +46,23 @@ func VerifyRequestCount(
 			}
 			reqBody.WriteString(`"`)
 			reqBody.WriteString(key)
-			reqBody.WriteString(`":{"equalTo":"`)
-			reqBody.WriteString(value)
-			reqBody.WriteString(`"}`)
+			switch v := value.(type) {
+			case string:
+				reqBody.WriteString(`":{"equalTo":"`)
+				reqBody.WriteString(v)
+				reqBody.WriteString(`"}`)
+			case []string:
+				reqBody.WriteString(`":{"hasExactly":[`)
+				for i, item := range v {
+					if i > 0 {
+						reqBody.WriteString(",")
+					}
+					reqBody.WriteString(`{"equalTo":"`)
+					reqBody.WriteString(item)
+					reqBody.WriteString(`"}`)
+				}
+				reqBody.WriteString(`]}`)
+			}
 			first = false
 		}
 		reqBody.WriteString("}")
@@ -75,10 +89,10 @@ func TestChatStreamWithWireMock(
 		option.WithToken("test-token"),
 	)
 	request := &v2.ChatStreamRequest{
+		Message: "hello!",
 		Model: v2.String(
 			"command-a-03-2025",
 		),
-		Message: "hello!",
 	}
 	_, invocationErr := client.ChatStream(
 		context.TODO(),
@@ -104,10 +118,10 @@ func TestChatStreamWithWireMock2(
 		option.WithToken("test-token"),
 	)
 	request := &v2.ChatStreamRequest{
+		Message: "Tell me about LLMs",
 		Model: v2.String(
 			"command-a-03-2025",
 		),
-		Message: "Tell me about LLMs",
 	}
 	_, invocationErr := client.ChatStream(
 		context.TODO(),
@@ -218,6 +232,10 @@ func TestRerankWithWireMock(
 		option.WithToken("test-token"),
 	)
 	request := &v2.RerankRequest{
+		Model: v2.String(
+			"rerank-v4.0-pro",
+		),
+		Query: "What is the capital of the United States?",
 		Documents: []*v2.RerankRequestDocumentsItem{
 			&v2.RerankRequestDocumentsItem{
 				RerankDocument: map[string]string{
@@ -245,12 +263,8 @@ func TestRerankWithWireMock(
 				},
 			},
 		},
-		Query: "What is the capital of the United States?",
 		TopN: v2.Int(
 			3,
-		),
-		Model: v2.String(
-			"rerank-v4.0-pro",
 		),
 	}
 	_, invocationErr := client.Rerank(
@@ -277,6 +291,10 @@ func TestClassifyWithWireMock(
 		option.WithToken("test-token"),
 	)
 	request := &v2.ClassifyRequest{
+		Inputs: []string{
+			"Confirm your email address",
+			"hey i need u to send some $",
+		},
 		Examples: []*v2.ClassifyExample{
 			&v2.ClassifyExample{
 				Text: v2.String(
@@ -358,10 +376,6 @@ func TestClassifyWithWireMock(
 					"Not spam",
 				),
 			},
-		},
-		Inputs: []string{
-			"Confirm your email address",
-			"hey i need u to send some $",
 		},
 		Model: v2.String(
 			"YOUR-FINE-TUNED-MODEL-ID",

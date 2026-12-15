@@ -21,7 +21,7 @@ func VerifyRequestCount(
 	testId string,
 	method string,
 	urlPath string,
-	queryParams map[string]string,
+	queryParams map[string]any,
 	expected int,
 ) {
 	wiremockURL := os.Getenv("WIREMOCK_URL")
@@ -46,9 +46,23 @@ func VerifyRequestCount(
 			}
 			reqBody.WriteString(`"`)
 			reqBody.WriteString(key)
-			reqBody.WriteString(`":{"equalTo":"`)
-			reqBody.WriteString(value)
-			reqBody.WriteString(`"}`)
+			switch v := value.(type) {
+			case string:
+				reqBody.WriteString(`":{"equalTo":"`)
+				reqBody.WriteString(v)
+				reqBody.WriteString(`"}`)
+			case []string:
+				reqBody.WriteString(`":{"hasExactly":[`)
+				for i, item := range v {
+					if i > 0 {
+						reqBody.WriteString(",")
+					}
+					reqBody.WriteString(`{"equalTo":"`)
+					reqBody.WriteString(item)
+					reqBody.WriteString(`"}`)
+				}
+				reqBody.WriteString(`]}`)
+			}
 			first = false
 		}
 		reqBody.WriteString("}")
@@ -209,6 +223,8 @@ func TestV2RerankWithWireMock(
 		option.WithToken("test-token"),
 	)
 	request := &v2.V2RerankRequest{
+		Model: "rerank-v5.0-pro",
+		Query: "What is the capital of the United States?",
 		Documents: []string{
 			"Carson City is the capital city of the American state of Nevada.",
 			"The Commonwealth of the Northern Mariana Islands is a group of islands in the Pacific Ocean. Its capital is Saipan.",
@@ -216,11 +232,9 @@ func TestV2RerankWithWireMock(
 			"Washington, D.C. (also known as simply Washington or D.C., and officially as the District of Columbia) is the capital of the United States. It is a federal district.",
 			"Capital gains are profits from the sale of an asset such as stocks or real estate. In the United States, long-term capital gains are taxed at lower rates than ordinary income.",
 		},
-		Query: "What is the capital of the United States?",
 		TopN: v2.Int(
 			3,
 		),
-		Model: "rerank-v5.0-pro",
 		RelevantSpans: &v2.RerankRelevantSpans{
 			Mode: v2.RerankRelevantSpansModeEnabled,
 			Threshold: v2.Float64(

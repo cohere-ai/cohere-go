@@ -30,14 +30,33 @@ func NewClient(options *core.RequestOptions) *Client {
 		baseURL:         options.BaseURL,
 		caller: internal.NewCaller(
 			&internal.CallerParams{
-				Client:      options.HTTPClient,
-				MaxAttempts: options.MaxAttempts,
+				Client:         options.HTTPClient,
+				MaxAttempts:    options.MaxAttempts,
+				DisableRetries: options.DisableRetries,
 			},
 		),
 	}
 }
 
 // List the batches for the current user
+//
+// Example:
+//
+//	request := &v2.BatchesListBatchesRequest{
+//	    PageSize: v2.Int(
+//	        1,
+//	    ),
+//	    PageToken: v2.String(
+//	        "page_token",
+//	    ),
+//	    OrderBy: v2.String(
+//	        "order_by",
+//	    ),
+//	}
+//	_, err := client.Batches.List(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) List(
 	ctx context.Context,
 	request *v2.BatchesListBatchesRequest,
@@ -55,6 +74,18 @@ func (c *Client) List(
 }
 
 // Creates and executes a batch from an uploaded dataset of requests
+//
+// Example:
+//
+//	request := &v2.Batch{
+//	    Name: "name",
+//	    InputDatasetId: "input_dataset_id",
+//	    Model: "model",
+//	}
+//	_, err := client.Batches.Create(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) Create(
 	ctx context.Context,
 	request *v2.Batch,
@@ -72,6 +103,13 @@ func (c *Client) Create(
 }
 
 // Retrieves a batch
+//
+// Example:
+//
+//	_, err := client.Batches.Retrieve(
+//	    context.TODO(),
+//	    "id",
+//	)
 func (c *Client) Retrieve(
 	ctx context.Context,
 	// The batch ID.
@@ -90,6 +128,13 @@ func (c *Client) Retrieve(
 }
 
 // Cancels an in-progress batch
+//
+// Example:
+//
+//	_, err := client.Batches.Cancel(
+//	    context.TODO(),
+//	    "id",
+//	)
 func (c *Client) Cancel(
 	ctx context.Context,
 	// The batch ID.

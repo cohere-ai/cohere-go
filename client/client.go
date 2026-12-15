@@ -56,8 +56,9 @@ func NewClient(opts ...option.RequestOption) *Client {
 		baseURL:         options.BaseURL,
 		caller: internal.NewCaller(
 			&internal.CallerParams{
-				Client:      options.HTTPClient,
-				MaxAttempts: options.MaxAttempts,
+				Client:         options.HTTPClient,
+				MaxAttempts:    options.MaxAttempts,
+				DisableRetries: options.DisableRetries,
 			},
 		),
 	}
@@ -66,6 +67,19 @@ func NewClient(opts ...option.RequestOption) *Client {
 // Generates a streamed text response to a user message.
 //
 // To learn how to use the Chat API and RAG follow our [Text Generation guides](https://docs.cohere.com/docs/chat-api).
+//
+// Example:
+//
+//	request := &v2.ChatStreamRequest{
+//	    Message: "hello!",
+//	    Model: v2.String(
+//	        "command-a-03-2025",
+//	    ),
+//	}
+//	_, err := client.ChatStream(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) ChatStream(
 	ctx context.Context,
 	request *coheregov2.ChatStreamRequest,
@@ -94,6 +108,7 @@ func (c *Client) ChatStream(
 			Method:          http.MethodPost,
 			Headers:         headers,
 			MaxAttempts:     options.MaxAttempts,
+			DisableRetries:  options.DisableRetries,
 			BodyProperties:  options.BodyProperties,
 			QueryParameters: options.QueryParameters,
 			Client:          options.HTTPClient,
@@ -106,6 +121,19 @@ func (c *Client) ChatStream(
 
 // Generates a text response to a user message.
 // To learn how to use the Chat API and RAG follow our [Text Generation guides](https://docs.cohere.com/docs/chat-api).
+//
+// Example:
+//
+//	request := &v2.ChatRequest{
+//	    Message: "Tell me about LLMs",
+//	    Model: v2.String(
+//	        "command-a-03-2025",
+//	    ),
+//	}
+//	_, err := client.Chat(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) Chat(
 	ctx context.Context,
 	request *coheregov2.ChatRequest,
@@ -126,6 +154,16 @@ func (c *Client) Chat(
 // This API is marked as "Legacy" and is no longer maintained. Follow the [migration guide](https://docs.cohere.com/docs/migrating-from-cogenerate-to-cochat) to start using the Chat with Streaming API.
 // </Warning>
 // Generates realistic text conditioned on a given input.
+//
+// Example:
+//
+//	request := &v2.GenerateStreamRequest{
+//	    Prompt: "Please explain to me how LLMs work",
+//	}
+//	_, err := client.GenerateStream(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) GenerateStream(
 	ctx context.Context,
 	request *coheregov2.GenerateStreamRequest,
@@ -151,6 +189,7 @@ func (c *Client) GenerateStream(
 			Method:          http.MethodPost,
 			Headers:         headers,
 			MaxAttempts:     options.MaxAttempts,
+			DisableRetries:  options.DisableRetries,
 			BodyProperties:  options.BodyProperties,
 			QueryParameters: options.QueryParameters,
 			Client:          options.HTTPClient,
@@ -165,6 +204,16 @@ func (c *Client) GenerateStream(
 // This API is marked as "Legacy" and is no longer maintained. Follow the [migration guide](https://docs.cohere.com/docs/migrating-from-cogenerate-to-cochat) to start using the Chat API.
 // </Warning>
 // Generates realistic text conditioned on a given input.
+//
+// Example:
+//
+//	request := &v2.GenerateRequest{
+//	    Prompt: "Please explain to me how LLMs work",
+//	}
+//	_, err := client.Generate(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) Generate(
 	ctx context.Context,
 	request *coheregov2.GenerateRequest,
@@ -186,6 +235,23 @@ func (c *Client) Generate(
 // Embeddings can be used to create classifiers as well as empower semantic search. To learn more about embeddings, see the embedding page.
 //
 // If you want to learn more how to use the embedding model, have a look at the [Semantic Search Guide](https://docs.cohere.com/docs/semantic-search).
+//
+// Example:
+//
+//	request := &v2.EmbedRequest{
+//	    Texts: []string{
+//	        "hello",
+//	        "goodbye",
+//	    },
+//	    Model: v2.String(
+//	        "embed-v5.0-fast",
+//	    ),
+//	    InputType: v2.EmbedInputTypeSearchDocument.Ptr(),
+//	}
+//	_, err := client.Embed(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) Embed(
 	ctx context.Context,
 	request *coheregov2.EmbedRequest,
@@ -203,6 +269,49 @@ func (c *Client) Embed(
 }
 
 // This endpoint takes in a query and a list of texts and produces an ordered array with each text assigned a relevance score.
+//
+// Example:
+//
+//	request := &v2.RerankRequest{
+//	    Model: v2.String(
+//	        "rerank-v4.0-pro",
+//	    ),
+//	    Query: "What is the capital of the United States?",
+//	    Documents: []*v2.RerankRequestDocumentsItem{
+//	        &v2.RerankRequestDocumentsItem{
+//	            RerankDocument: map[string]string{
+//	                "text": "Carson City is the capital city of the American state of Nevada.",
+//	            },
+//	        },
+//	        &v2.RerankRequestDocumentsItem{
+//	            RerankDocument: map[string]string{
+//	                "text": "The Commonwealth of the Northern Mariana Islands is a group of islands in the Pacific Ocean. Its capital is Saipan.",
+//	            },
+//	        },
+//	        &v2.RerankRequestDocumentsItem{
+//	            RerankDocument: map[string]string{
+//	                "text": "Capitalization or capitalisation in English grammar is the use of a capital letter at the start of a word. English usage varies from capitalization in other languages.",
+//	            },
+//	        },
+//	        &v2.RerankRequestDocumentsItem{
+//	            RerankDocument: map[string]string{
+//	                "text": "Washington, D.C. (also known as simply Washington or D.C., and officially as the District of Columbia) is the capital of the United States. It is a federal district.",
+//	            },
+//	        },
+//	        &v2.RerankRequestDocumentsItem{
+//	            RerankDocument: map[string]string{
+//	                "text": "Capital punishment has existed in the United States since beforethe United States was a country. As of 2017, capital punishment is legal in 30 of the 50 states.",
+//	            },
+//	        },
+//	    },
+//	    TopN: v2.Int(
+//	        3,
+//	    ),
+//	}
+//	_, err := client.Rerank(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) Rerank(
 	ctx context.Context,
 	request *coheregov2.RerankRequest,
@@ -221,6 +330,104 @@ func (c *Client) Rerank(
 
 // This endpoint makes a prediction about which label fits the specified text inputs best. To make a prediction, Classify uses the provided `examples` of text + label pairs as a reference.
 // Note: [Fine-tuned models](https://docs.cohere.com/docs/classify-fine-tuning) trained on classification examples don't require the `examples` parameter to be passed in explicitly.
+//
+// Example:
+//
+//	request := &v2.ClassifyRequest{
+//	    Inputs: []string{
+//	        "Confirm your email address",
+//	        "hey i need u to send some $",
+//	    },
+//	    Examples: []*v2.ClassifyExample{
+//	        &v2.ClassifyExample{
+//	            Text: v2.String(
+//	                "Dermatologists don't like her!",
+//	            ),
+//	            Label: v2.String(
+//	                "Spam",
+//	            ),
+//	        },
+//	        &v2.ClassifyExample{
+//	            Text: v2.String(
+//	                "'Hello, open to this?'",
+//	            ),
+//	            Label: v2.String(
+//	                "Spam",
+//	            ),
+//	        },
+//	        &v2.ClassifyExample{
+//	            Text: v2.String(
+//	                "I need help please wire me $1000 right now",
+//	            ),
+//	            Label: v2.String(
+//	                "Spam",
+//	            ),
+//	        },
+//	        &v2.ClassifyExample{
+//	            Text: v2.String(
+//	                "Nice to know you ;)",
+//	            ),
+//	            Label: v2.String(
+//	                "Spam",
+//	            ),
+//	        },
+//	        &v2.ClassifyExample{
+//	            Text: v2.String(
+//	                "Please help me?",
+//	            ),
+//	            Label: v2.String(
+//	                "Spam",
+//	            ),
+//	        },
+//	        &v2.ClassifyExample{
+//	            Text: v2.String(
+//	                "Your parcel will be delivered today",
+//	            ),
+//	            Label: v2.String(
+//	                "Not spam",
+//	            ),
+//	        },
+//	        &v2.ClassifyExample{
+//	            Text: v2.String(
+//	                "Review changes to our Terms and Conditions",
+//	            ),
+//	            Label: v2.String(
+//	                "Not spam",
+//	            ),
+//	        },
+//	        &v2.ClassifyExample{
+//	            Text: v2.String(
+//	                "Weekly sync notes",
+//	            ),
+//	            Label: v2.String(
+//	                "Not spam",
+//	            ),
+//	        },
+//	        &v2.ClassifyExample{
+//	            Text: v2.String(
+//	                "'Re: Follow up from today's meeting'",
+//	            ),
+//	            Label: v2.String(
+//	                "Not spam",
+//	            ),
+//	        },
+//	        &v2.ClassifyExample{
+//	            Text: v2.String(
+//	                "Pre-read for tomorrow",
+//	            ),
+//	            Label: v2.String(
+//	                "Not spam",
+//	            ),
+//	        },
+//	    },
+//	    Model: v2.String(
+//	        "YOUR-FINE-TUNED-MODEL-ID",
+//	    ),
+//	}
+//	_, err := client.Classify(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) Classify(
 	ctx context.Context,
 	request *coheregov2.ClassifyRequest,
@@ -241,6 +448,18 @@ func (c *Client) Classify(
 // This API is marked as "Legacy" and is no longer maintained. Follow the [migration guide](https://docs.cohere.com/docs/migrating-from-cogenerate-to-cochat) to start using the Chat API.
 // </Warning>
 // Generates a summary in English for a given text.
+//
+// Example:
+//
+//	request := &v2.SummarizeRequest{
+//	    Text: `Ice cream is a sweetened frozen food typically eaten as a snack or dessert. It may be made from milk or cream and is flavoured with a sweetener, either sugar or an alternative, and a spice, such as cocoa or vanilla, or with fruit such as strawberries or peaches. It can also be made by whisking a flavored cream base and liquid nitrogen together. Food coloring is sometimes added, in addition to stabilizers. The mixture is cooled below the freezing point of water and stirred to incorporate air spaces and to prevent detectable ice crystals from forming. The result is a smooth, semi-solid foam that is solid at very low temperatures (below 2 °C or 35 °F). It becomes more malleable as its temperature increases.
+//
+//	    The meaning of the name "ice cream" varies from one country to another. In some countries, such as the United States, "ice cream" applies only to a specific variety, and most governments regulate the commercial use of the various terms according to the relative quantities of the main ingredients, notably the amount of cream. Products that do not meet the criteria to be called ice cream are sometimes labelled "frozen dairy dessert" instead. In other countries, such as Italy and Argentina, one word is used fo all variants. Analogues made from dairy alternatives, such as goat's or sheep's milk, or milk substitutes (e.g., soy, cashew, coconut, almond milk or tofu), are available for those who are lactose intolerant, allergic to dairy protein or vegan.`,
+//	}
+//	_, err := client.Summarize(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) Summarize(
 	ctx context.Context,
 	request *coheregov2.SummarizeRequest,
@@ -258,6 +477,17 @@ func (c *Client) Summarize(
 }
 
 // This endpoint splits input text into smaller units called tokens using byte-pair encoding (BPE). To learn more about tokenization and byte pair encoding, see the tokens page.
+//
+// Example:
+//
+//	request := &v2.TokenizeRequest{
+//	    Text: "tokenize me! :D",
+//	    Model: "command",
+//	}
+//	_, err := client.Tokenize(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) Tokenize(
 	ctx context.Context,
 	request *coheregov2.TokenizeRequest,
@@ -275,6 +505,24 @@ func (c *Client) Tokenize(
 }
 
 // This endpoint takes tokens using byte-pair encoding and returns their text representation. To learn more about tokenization and byte pair encoding, see the tokens page.
+//
+// Example:
+//
+//	request := &v2.DetokenizeRequest{
+//	    Tokens: []int{
+//	        10002,
+//	        2261,
+//	        2012,
+//	        8,
+//	        2792,
+//	        43,
+//	    },
+//	    Model: "command",
+//	}
+//	_, err := client.Detokenize(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) Detokenize(
 	ctx context.Context,
 	request *coheregov2.DetokenizeRequest,
@@ -292,6 +540,12 @@ func (c *Client) Detokenize(
 }
 
 // Checks that the api key in the Authorization header is valid and active
+//
+// Example:
+//
+//	_, err := client.CheckApiKey(
+//	    context.TODO(),
+//	)
 func (c *Client) CheckApiKey(
 	ctx context.Context,
 	opts ...option.RequestOption,

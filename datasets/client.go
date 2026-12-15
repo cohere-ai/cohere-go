@@ -30,14 +30,44 @@ func NewClient(options *core.RequestOptions) *Client {
 		baseURL:         options.BaseURL,
 		caller: internal.NewCaller(
 			&internal.CallerParams{
-				Client:      options.HTTPClient,
-				MaxAttempts: options.MaxAttempts,
+				Client:         options.HTTPClient,
+				MaxAttempts:    options.MaxAttempts,
+				DisableRetries: options.DisableRetries,
 			},
 		),
 	}
 }
 
 // List datasets that have been created.
+//
+// Example:
+//
+//	request := &v2.DatasetsListRequest{
+//	    DatasetType: v2.String(
+//	        "datasetType",
+//	    ),
+//	    Before: v2.Time(
+//	        v2.MustParseDateTime(
+//	            "2024-01-15T09:30:00Z",
+//	        ),
+//	    ),
+//	    After: v2.Time(
+//	        v2.MustParseDateTime(
+//	            "2024-01-15T09:30:00Z",
+//	        ),
+//	    ),
+//	    Limit: v2.Float64(
+//	        1.1,
+//	    ),
+//	    Offset: v2.Float64(
+//	        1.1,
+//	    ),
+//	    ValidationStatus: v2.DatasetValidationStatusUnknown.Ptr(),
+//	}
+//	_, err := client.Datasets.List(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) List(
 	ctx context.Context,
 	request *v2.DatasetsListRequest,
@@ -55,6 +85,45 @@ func (c *Client) List(
 }
 
 // Create a dataset by uploading a file. See ['Dataset Creation'](https://docs.cohere.com/docs/datasets#dataset-creation) for more information.
+//
+// Example:
+//
+//	request := &v2.DatasetsCreateRequest{
+//	    Name: "name",
+//	    Type: v2.DatasetTypeEmbedInput,
+//	    KeepOriginalFile: v2.Bool(
+//	        true,
+//	    ),
+//	    SkipMalformedInput: v2.Bool(
+//	        true,
+//	    ),
+//	    KeepFields: []*string{
+//	        v2.String(
+//	            "keep_fields",
+//	        ),
+//	    },
+//	    OptionalFields: []*string{
+//	        v2.String(
+//	            "optional_fields",
+//	        ),
+//	    },
+//	    TextSeparator: v2.String(
+//	        "text_separator",
+//	    ),
+//	    CsvDelimiter: v2.String(
+//	        "csv_delimiter",
+//	    ),
+//	    Data: strings.NewReader(
+//	        "",
+//	    ),
+//	    EvalData: strings.NewReader(
+//	        "",
+//	    ),
+//	}
+//	_, err := client.Datasets.Create(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) Create(
 	ctx context.Context,
 	request *v2.DatasetsCreateRequest,
@@ -72,6 +141,12 @@ func (c *Client) Create(
 }
 
 // View the dataset storage usage for your Organization. Each Organization can have up to 10GB of storage across all their users.
+//
+// Example:
+//
+//	_, err := client.Datasets.GetUsage(
+//	    context.TODO(),
+//	)
 func (c *Client) GetUsage(
 	ctx context.Context,
 	opts ...option.RequestOption,
@@ -87,6 +162,13 @@ func (c *Client) GetUsage(
 }
 
 // Retrieve a dataset by ID. See ['Datasets'](https://docs.cohere.com/docs/datasets) for more information.
+//
+// Example:
+//
+//	_, err := client.Datasets.Get(
+//	    context.TODO(),
+//	    "id",
+//	)
 func (c *Client) Get(
 	ctx context.Context,
 	id string,
@@ -104,6 +186,13 @@ func (c *Client) Get(
 }
 
 // Delete a dataset by ID. Datasets are automatically deleted after 30 days, but they can also be deleted manually.
+//
+// Example:
+//
+//	_, err := client.Datasets.Delete(
+//	    context.TODO(),
+//	    "id",
+//	)
 func (c *Client) Delete(
 	ctx context.Context,
 	id string,

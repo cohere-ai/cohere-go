@@ -31,14 +31,33 @@ func NewClient(options *core.RequestOptions) *Client {
 		baseURL:         options.BaseURL,
 		caller: internal.NewCaller(
 			&internal.CallerParams{
-				Client:      options.HTTPClient,
-				MaxAttempts: options.MaxAttempts,
+				Client:         options.HTTPClient,
+				MaxAttempts:    options.MaxAttempts,
+				DisableRetries: options.DisableRetries,
 			},
 		),
 	}
 }
 
 // Returns a list of fine-tuned models that the user has access to.
+//
+// Example:
+//
+//	request := &v2.FinetuningListFinetunedModelsRequest{
+//	    PageSize: v2.Int(
+//	        1,
+//	    ),
+//	    PageToken: v2.String(
+//	        "page_token",
+//	    ),
+//	    OrderBy: v2.String(
+//	        "order_by",
+//	    ),
+//	}
+//	_, err := client.Finetuning.ListFinetunedModels(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) ListFinetunedModels(
 	ctx context.Context,
 	request *v2.FinetuningListFinetunedModelsRequest,
@@ -56,6 +75,22 @@ func (c *Client) ListFinetunedModels(
 }
 
 // Creates a new fine-tuned model. The model will be trained on the dataset specified in the request body. The training process may take some time, and the model will be available once the training is complete.
+//
+// Example:
+//
+//	request := &finetuning.FinetunedModel{
+//	    Name: "name",
+//	    Settings: &finetuning.Settings{
+//	        BaseModel: &finetuning.BaseModel{
+//	            BaseType: finetuning.BaseTypeBaseTypeUnspecified,
+//	        },
+//	        DatasetId: "dataset_id",
+//	    },
+//	}
+//	_, err := client.Finetuning.CreateFinetunedModel(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) CreateFinetunedModel(
 	ctx context.Context,
 	request *finetuning.FinetunedModel,
@@ -73,6 +108,13 @@ func (c *Client) CreateFinetunedModel(
 }
 
 // Retrieve a fine-tuned model by its ID.
+//
+// Example:
+//
+//	_, err := client.Finetuning.GetFinetunedModel(
+//	    context.TODO(),
+//	    "id",
+//	)
 func (c *Client) GetFinetunedModel(
 	ctx context.Context,
 	// The fine-tuned model ID.
@@ -92,6 +134,13 @@ func (c *Client) GetFinetunedModel(
 
 // Deletes a fine-tuned model. The model will be removed from the system and will no longer be available for use.
 // This operation is irreversible.
+//
+// Example:
+//
+//	_, err := client.Finetuning.DeleteFinetunedModel(
+//	    context.TODO(),
+//	    "id",
+//	)
 func (c *Client) DeleteFinetunedModel(
 	ctx context.Context,
 	// The fine-tuned model ID.
@@ -110,6 +159,23 @@ func (c *Client) DeleteFinetunedModel(
 }
 
 // Updates the fine-tuned model with the given ID. The model will be updated with the new settings and name provided in the request body.
+//
+// Example:
+//
+//	request := &v2.FinetuningUpdateFinetunedModelRequest{
+//	    Name: "name",
+//	    Settings: &finetuning.Settings{
+//	        BaseModel: &finetuning.BaseModel{
+//	            BaseType: finetuning.BaseTypeBaseTypeUnspecified,
+//	        },
+//	        DatasetId: "dataset_id",
+//	    },
+//	}
+//	_, err := client.Finetuning.UpdateFinetunedModel(
+//	    context.TODO(),
+//	    "id",
+//	    request,
+//	)
 func (c *Client) UpdateFinetunedModel(
 	ctx context.Context,
 	// FinetunedModel ID.
@@ -132,6 +198,25 @@ func (c *Client) UpdateFinetunedModel(
 // Returns a list of events that occurred during the life-cycle of the fine-tuned model.
 // The events are ordered by creation time, with the most recent event first.
 // The list can be paginated using `page_size` and `page_token` parameters.
+//
+// Example:
+//
+//	request := &v2.FinetuningListEventsRequest{
+//	    PageSize: v2.Int(
+//	        1,
+//	    ),
+//	    PageToken: v2.String(
+//	        "page_token",
+//	    ),
+//	    OrderBy: v2.String(
+//	        "order_by",
+//	    ),
+//	}
+//	_, err := client.Finetuning.ListEvents(
+//	    context.TODO(),
+//	    "finetuned_model_id",
+//	    request,
+//	)
 func (c *Client) ListEvents(
 	ctx context.Context,
 	// The parent fine-tuned model ID.
@@ -154,6 +239,22 @@ func (c *Client) ListEvents(
 // Returns a list of metrics measured during the training of a fine-tuned model.
 // The metrics are ordered by step number, with the most recent step first.
 // The list can be paginated using `page_size` and `page_token` parameters.
+//
+// Example:
+//
+//	request := &v2.FinetuningListTrainingStepMetricsRequest{
+//	    PageSize: v2.Int(
+//	        1,
+//	    ),
+//	    PageToken: v2.String(
+//	        "page_token",
+//	    ),
+//	}
+//	_, err := client.Finetuning.ListTrainingStepMetrics(
+//	    context.TODO(),
+//	    "finetuned_model_id",
+//	    request,
+//	)
 func (c *Client) ListTrainingStepMetrics(
 	ctx context.Context,
 	// The parent fine-tuned model ID.

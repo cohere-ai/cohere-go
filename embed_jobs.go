@@ -20,14 +20,7 @@ var (
 )
 
 type CreateEmbedJobRequest struct {
-	// ID of the embedding model.
-	//
-	// Available models and corresponding embedding dimensions:
-	//
-	// - `embed-english-v3.0` : 1024
-	// - `embed-multilingual-v3.0` : 1024
-	// - `embed-english-light-v3.0` : 384
-	// - `embed-multilingual-light-v3.0` : 384
+	// ID of one of the available [Embedding models](https://docs.cohere.com/docs/cohere-embed).
 	Model string `json:"model" url:"-"`
 	// ID of a [Dataset](https://docs.cohere.com/docs/datasets). The Dataset must be of type `embed-input` and must have a validation status `Validated`
 	DatasetId string         `json:"dataset_id" url:"-"`
@@ -52,10 +45,12 @@ type CreateEmbedJobRequest struct {
 }
 
 func (c *CreateEmbedJobRequest) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetModel sets the Model field and marks it as non-optional;
@@ -121,12 +116,12 @@ func (c *CreateEmbedJobRequest) MarshalJSON() ([]byte, error) {
 	return json.Marshal(explicitMarshaler)
 }
 
-// Response from creating an embed job.
 var (
 	createEmbedJobResponseFieldJobId = big.NewInt(1 << 0)
 	createEmbedJobResponseFieldMeta  = big.NewInt(1 << 1)
 )
 
+// Response from creating an embed job.
 type CreateEmbedJobResponse struct {
 	JobId string   `json:"job_id" url:"job_id"`
 	Meta  *ApiMeta `json:"meta,omitempty" url:"meta,omitempty"`
@@ -160,10 +155,12 @@ func (c *CreateEmbedJobResponse) GetExtraProperties() map[string]interface{} {
 }
 
 func (c *CreateEmbedJobResponse) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetJobId sets the JobId field and marks it as non-optional;
@@ -331,10 +328,12 @@ func (e *EmbedJob) GetExtraProperties() map[string]interface{} {
 }
 
 func (e *EmbedJob) require(field *big.Int) {
-	if e.explicitFields == nil {
-		e.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
 	}
-	e.explicitFields.Or(e.explicitFields, field)
+	next.Or(next, field)
+	e.explicitFields = next
 }
 
 // SetJobId sets the JobId field and marks it as non-optional;
@@ -534,10 +533,12 @@ func (l *ListEmbedJobResponse) GetExtraProperties() map[string]interface{} {
 }
 
 func (l *ListEmbedJobResponse) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetEmbedJobs sets the EmbedJobs field and marks it as non-optional;

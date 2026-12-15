@@ -222,7 +222,7 @@ type ChatRequest struct {
 	//
 	// **Note**: This parameter is only compatible newer Cohere models, starting with [Command R 08-2024](https://docs.cohere.com/docs/command-r#august-2024-release) and [Command R+ 08-2024](https://docs.cohere.com/docs/command-r-plus#august-2024-release).
 	//
-	// **Note**: `command-r7b-12-2024` and newer models only support `"CONTEXTUAL"` and `"STRICT"` modes.
+	// **Note**: [`command-r7b-12-2024`](https://docs.cohere.com/v2/docs/command-r7b) and newer models only support `"CONTEXTUAL"` and `"STRICT"` modes.
 	//
 	// Compatible Deployments: Cohere Platform, Azure, AWS Sagemaker/Bedrock, Private Deployments
 	SafetyMode *ChatRequestSafetyMode `json:"safety_mode,omitempty" url:"-"`
@@ -237,10 +237,12 @@ func (c *ChatRequest) Stream() bool {
 }
 
 func (c *ChatRequest) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetAccepts sets the Accepts field and marks it as non-optional;
@@ -662,7 +664,7 @@ type ChatStreamRequest struct {
 	//
 	// **Note**: This parameter is only compatible newer Cohere models, starting with [Command R 08-2024](https://docs.cohere.com/docs/command-r#august-2024-release) and [Command R+ 08-2024](https://docs.cohere.com/docs/command-r-plus#august-2024-release).
 	//
-	// **Note**: `command-r7b-12-2024` and newer models only support `"CONTEXTUAL"` and `"STRICT"` modes.
+	// **Note**: [`command-r7b-12-2024`](https://docs.cohere.com/v2/docs/command-r7b) and newer models only support `"CONTEXTUAL"` and `"STRICT"` modes.
 	//
 	// Compatible Deployments: Cohere Platform, Azure, AWS Sagemaker/Bedrock, Private Deployments
 	SafetyMode *ChatStreamRequestSafetyMode `json:"safety_mode,omitempty" url:"-"`
@@ -677,10 +679,12 @@ func (c *ChatStreamRequest) Stream() bool {
 }
 
 func (c *ChatStreamRequest) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetAccepts sets the Accepts field and marks it as non-optional;
@@ -919,10 +923,12 @@ type ClassifyRequest struct {
 }
 
 func (c *ClassifyRequest) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetInputs sets the Inputs field and marks it as non-optional;
@@ -997,10 +1003,12 @@ type DetokenizeRequest struct {
 }
 
 func (d *DetokenizeRequest) require(field *big.Int) {
-	if d.explicitFields == nil {
-		d.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
 	}
-	d.explicitFields.Or(d.explicitFields, field)
+	next.Or(next, field)
+	d.explicitFields = next
 }
 
 // SetTokens sets the Tokens field and marks it as non-optional;
@@ -1083,10 +1091,12 @@ type EmbedRequest struct {
 }
 
 func (e *EmbedRequest) require(field *big.Int) {
-	if e.explicitFields == nil {
-		e.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
 	}
-	e.explicitFields.Or(e.explicitFields, field)
+	next.Or(next, field)
+	e.explicitFields = next
 }
 
 // SetTexts sets the Texts field and marks it as non-optional;
@@ -1175,7 +1185,7 @@ type GenerateRequest struct {
 	// The input text that serves as the starting point for generating the response.
 	// Note: The prompt will be pre-processed and modified before reaching the model.
 	Prompt string `json:"prompt" url:"-"`
-	// The identifier of the model to generate with. Currently available models are `command` (default), `command-nightly` (experimental), `command-light`, and `command-light-nightly` (experimental).
+	// The identifier of the model to generate with. See the available [Cohere models](https://docs.cohere.com/docs/models).
 	// Smaller, "light" models are faster, while larger models will perform better. [Custom models](https://docs.cohere.com/docs/training-custom-models) can also be supplied with their full ID.
 	Model *string `json:"model,omitempty" url:"-"`
 	// The maximum number of generations that will be returned. Defaults to `1`, min value of `1`, max value of `5`.
@@ -1243,10 +1253,12 @@ func (g *GenerateRequest) Stream() bool {
 }
 
 func (g *GenerateRequest) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetPrompt sets the Prompt field and marks it as non-optional;
@@ -1408,7 +1420,7 @@ type GenerateStreamRequest struct {
 	// The input text that serves as the starting point for generating the response.
 	// Note: The prompt will be pre-processed and modified before reaching the model.
 	Prompt string `json:"prompt" url:"-"`
-	// The identifier of the model to generate with. Currently available models are `command` (default), `command-nightly` (experimental), `command-light`, and `command-light-nightly` (experimental).
+	// The identifier of the model to generate with. See the available [Cohere models](https://docs.cohere.com/docs/models).
 	// Smaller, "light" models are faster, while larger models will perform better. [Custom models](https://docs.cohere.com/docs/training-custom-models) can also be supplied with their full ID.
 	Model *string `json:"model,omitempty" url:"-"`
 	// The maximum number of generations that will be returned. Defaults to `1`, min value of `1`, max value of `5`.
@@ -1476,10 +1488,12 @@ func (g *GenerateStreamRequest) Stream() bool {
 }
 
 func (g *GenerateStreamRequest) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetPrompt sets the Prompt field and marks it as non-optional;
@@ -1629,7 +1643,7 @@ var (
 )
 
 type RerankRequest struct {
-	// The identifier of the model to use, eg `rerank-v3.5`.
+	// The identifier of one of the available [Rerank models](https://docs.cohere.com/docs/rerank).
 	Model *string `json:"model,omitempty" url:"-"`
 	// The search query
 	Query string `json:"query" url:"-"`
@@ -1655,10 +1669,12 @@ type RerankRequest struct {
 }
 
 func (r *RerankRequest) require(field *big.Int) {
-	if r.explicitFields == nil {
-		r.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if r.explicitFields != nil {
+		next.Set(r.explicitFields)
 	}
-	r.explicitFields.Or(r.explicitFields, field)
+	next.Or(next, field)
+	r.explicitFields = next
 }
 
 // SetModel sets the Model field and marks it as non-optional;
@@ -1748,7 +1764,7 @@ type SummarizeRequest struct {
 	Length *SummarizeRequestLength `json:"length,omitempty" url:"-"`
 	// One of `paragraph`, `bullets`, or `auto`, defaults to `auto`. Indicates the style in which the summary will be delivered - in a free form paragraph or in bullet points. If `auto` is selected, the best option will be picked based on the input text.
 	Format *SummarizeRequestFormat `json:"format,omitempty" url:"-"`
-	// The identifier of the model to generate the summary with. Currently available models are `command` (default), `command-nightly` (experimental), `command-light`, and `command-light-nightly` (experimental). Smaller, "light" models are faster, while larger models will perform better.
+	// The identifier of the model to generate the summary with. See the available [Cohere models](https://docs.cohere.com/docs/models). Smaller, "light" models are faster, while larger models will perform better.
 	Model *string `json:"model,omitempty" url:"-"`
 	// One of `low`, `medium`, `high`, or `auto`, defaults to `auto`. Controls how close to the original text the summary is. `high` extractiveness summaries will lean towards reusing sentences verbatim, while `low` extractiveness summaries will tend to paraphrase more. If `auto` is selected, the best option will be picked based on the input text.
 	Extractiveness *SummarizeRequestExtractiveness `json:"extractiveness,omitempty" url:"-"`
@@ -1762,10 +1778,12 @@ type SummarizeRequest struct {
 }
 
 func (s *SummarizeRequest) require(field *big.Int) {
-	if s.explicitFields == nil {
-		s.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if s.explicitFields != nil {
+		next.Set(s.explicitFields)
 	}
-	s.explicitFields.Or(s.explicitFields, field)
+	next.Or(next, field)
+	s.explicitFields = next
 }
 
 // SetText sets the Text field and marks it as non-optional;
@@ -1854,10 +1872,12 @@ type TokenizeRequest struct {
 }
 
 func (t *TokenizeRequest) require(field *big.Int) {
-	if t.explicitFields == nil {
-		t.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if t.explicitFields != nil {
+		next.Set(t.explicitFields)
 	}
-	t.explicitFields.Or(t.explicitFields, field)
+	next.Or(next, field)
+	t.explicitFields = next
 }
 
 // SetText sets the Text field and marks it as non-optional;
@@ -1961,10 +1981,12 @@ func (a *ApiMeta) GetExtraProperties() map[string]interface{} {
 }
 
 func (a *ApiMeta) require(field *big.Int) {
-	if a.explicitFields == nil {
-		a.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if a.explicitFields != nil {
+		next.Set(a.explicitFields)
 	}
-	a.explicitFields.Or(a.explicitFields, field)
+	next.Or(next, field)
+	a.explicitFields = next
 }
 
 // SetApiVersion sets the ApiVersion field and marks it as non-optional;
@@ -2091,10 +2113,12 @@ func (a *ApiMetaApiVersion) GetExtraProperties() map[string]interface{} {
 }
 
 func (a *ApiMetaApiVersion) require(field *big.Int) {
-	if a.explicitFields == nil {
-		a.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if a.explicitFields != nil {
+		next.Set(a.explicitFields)
 	}
-	a.explicitFields.Or(a.explicitFields, field)
+	next.Or(next, field)
+	a.explicitFields = next
 }
 
 // SetVersion sets the Version field and marks it as non-optional;
@@ -2260,10 +2284,12 @@ func (a *ApiMetaBilledUnits) GetExtraProperties() map[string]interface{} {
 }
 
 func (a *ApiMetaBilledUnits) require(field *big.Int) {
-	if a.explicitFields == nil {
-		a.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if a.explicitFields != nil {
+		next.Set(a.explicitFields)
 	}
-	a.explicitFields.Or(a.explicitFields, field)
+	next.Or(next, field)
+	a.explicitFields = next
 }
 
 // SetImages sets the Images field and marks it as non-optional;
@@ -2404,10 +2430,12 @@ func (a *ApiMetaTokens) GetExtraProperties() map[string]interface{} {
 }
 
 func (a *ApiMetaTokens) require(field *big.Int) {
-	if a.explicitFields == nil {
-		a.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if a.explicitFields != nil {
+		next.Set(a.explicitFields)
 	}
-	a.explicitFields.Or(a.explicitFields, field)
+	next.Or(next, field)
+	a.explicitFields = next
 }
 
 // SetInputTokens sets the InputTokens field and marks it as non-optional;
@@ -2466,7 +2494,6 @@ func (a *ApiMetaTokens) String() string {
 	return fmt.Sprintf("%#v", a)
 }
 
-// A section of the generated reply which cites external knowledge.
 var (
 	chatCitationFieldStart       = big.NewInt(1 << 0)
 	chatCitationFieldEnd         = big.NewInt(1 << 1)
@@ -2475,6 +2502,7 @@ var (
 	chatCitationFieldType        = big.NewInt(1 << 4)
 )
 
+// A section of the generated reply which cites external knowledge.
 type ChatCitation struct {
 	// The index of text that the citation starts at, counting from zero. For example, a generation of `Hello, world!` with a citation on `world` would have a start value of `7`. This is because the citation starts at `w`, which is the seventh character.
 	Start int `json:"start" url:"start"`
@@ -2537,10 +2565,12 @@ func (c *ChatCitation) GetExtraProperties() map[string]interface{} {
 }
 
 func (c *ChatCitation) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetStart sets the Start field and marks it as non-optional;
@@ -2650,10 +2680,12 @@ func (c *ChatCitationGenerationEvent) GetExtraProperties() map[string]interface{
 }
 
 func (c *ChatCitationGenerationEvent) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetCitations sets the Citations field and marks it as non-optional;
@@ -2728,7 +2760,6 @@ func (c ChatCitationType) Ptr() *ChatCitationType {
 	return &c
 }
 
-// The connector used for fetching documents.
 var (
 	chatConnectorFieldId                = big.NewInt(1 << 0)
 	chatConnectorFieldUserAccessToken   = big.NewInt(1 << 1)
@@ -2736,6 +2767,7 @@ var (
 	chatConnectorFieldOptions           = big.NewInt(1 << 3)
 )
 
+// The connector used for fetching documents.
 type ChatConnector struct {
 	// The identifier of the connector.
 	Id string `json:"id" url:"id"`
@@ -2793,10 +2825,12 @@ func (c *ChatConnector) GetExtraProperties() map[string]interface{} {
 }
 
 func (c *ChatConnector) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetId sets the Id field and marks it as non-optional;
@@ -2898,10 +2932,12 @@ func (c *ChatDebugEvent) GetExtraProperties() map[string]interface{} {
 }
 
 func (c *ChatDebugEvent) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetPrompt sets the Prompt field and marks it as non-optional;
@@ -2959,14 +2995,14 @@ func (c *ChatDebugEvent) String() string {
 // passed to the model.
 type ChatDocument = map[string]string
 
-// Represents a single message in the chat history, excluding the current user turn. It has two properties: `role` and `message`. The `role` identifies the sender (`CHATBOT`, `SYSTEM`, or `USER`), while the `message` contains the text content.
-//
-// The chat_history parameter should not be used for `SYSTEM` messages in most cases. Instead, to add a `SYSTEM` role message at the beginning of a conversation, the `preamble` parameter should be used.
 var (
 	chatMessageFieldMessage   = big.NewInt(1 << 0)
 	chatMessageFieldToolCalls = big.NewInt(1 << 1)
 )
 
+// Represents a single message in the chat history, excluding the current user turn. It has two properties: `role` and `message`. The `role` identifies the sender (`CHATBOT`, `SYSTEM`, or `USER`), while the `message` contains the text content.
+//
+// The chat_history parameter should not be used for `SYSTEM` messages in most cases. Instead, to add a `SYSTEM` role message at the beginning of a conversation, the `preamble` parameter should be used.
 type ChatMessage struct {
 	// Contents of the chat message.
 	Message   string      `json:"message" url:"message"`
@@ -3001,10 +3037,12 @@ func (c *ChatMessage) GetExtraProperties() map[string]interface{} {
 }
 
 func (c *ChatMessage) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetMessage sets the Message field and marks it as non-optional;
@@ -3143,7 +3181,7 @@ func (c ChatRequestPromptTruncation) Ptr() *ChatRequestPromptTruncation {
 //
 // **Note**: This parameter is only compatible newer Cohere models, starting with [Command R 08-2024](https://docs.cohere.com/docs/command-r#august-2024-release) and [Command R+ 08-2024](https://docs.cohere.com/docs/command-r-plus#august-2024-release).
 //
-// **Note**: `command-r7b-12-2024` and newer models only support `"CONTEXTUAL"` and `"STRICT"` modes.
+// **Note**: [`command-r7b-12-2024`](https://docs.cohere.com/v2/docs/command-r7b) and newer models only support `"CONTEXTUAL"` and `"STRICT"` modes.
 //
 // Compatible Deployments: Cohere Platform, Azure, AWS Sagemaker/Bedrock, Private Deployments
 type ChatRequestSafetyMode string
@@ -3201,10 +3239,12 @@ func (c *ChatSearchQueriesGenerationEvent) GetExtraProperties() map[string]inter
 }
 
 func (c *ChatSearchQueriesGenerationEvent) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetSearchQueries sets the SearchQueries field and marks it as non-optional;
@@ -3256,12 +3296,12 @@ func (c *ChatSearchQueriesGenerationEvent) String() string {
 	return fmt.Sprintf("%#v", c)
 }
 
-// The generated search query. Contains the text of the query and a unique identifier for the query.
 var (
 	chatSearchQueryFieldText         = big.NewInt(1 << 0)
 	chatSearchQueryFieldGenerationId = big.NewInt(1 << 1)
 )
 
+// The generated search query. Contains the text of the query and a unique identifier for the query.
 type ChatSearchQuery struct {
 	// The text of the search query.
 	Text string `json:"text" url:"text"`
@@ -3297,10 +3337,12 @@ func (c *ChatSearchQuery) GetExtraProperties() map[string]interface{} {
 }
 
 func (c *ChatSearchQuery) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetText sets the Text field and marks it as non-optional;
@@ -3428,10 +3470,12 @@ func (c *ChatSearchResult) GetExtraProperties() map[string]interface{} {
 }
 
 func (c *ChatSearchResult) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetSearchQuery sets the SearchQuery field and marks it as non-optional;
@@ -3511,11 +3555,11 @@ func (c *ChatSearchResult) String() string {
 	return fmt.Sprintf("%#v", c)
 }
 
-// The connector used for fetching documents.
 var (
 	chatSearchResultConnectorFieldId = big.NewInt(1 << 0)
 )
 
+// The connector used for fetching documents.
 type ChatSearchResultConnector struct {
 	// The identifier of the connector.
 	Id string `json:"id" url:"id"`
@@ -3542,10 +3586,12 @@ func (c *ChatSearchResultConnector) GetExtraProperties() map[string]interface{} 
 }
 
 func (c *ChatSearchResultConnector) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetId sets the Id field and marks it as non-optional;
@@ -3637,10 +3683,12 @@ func (c *ChatSearchResultsEvent) GetExtraProperties() map[string]interface{} {
 }
 
 func (c *ChatSearchResultsEvent) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetSearchResults sets the SearchResults field and marks it as non-optional;
@@ -3743,10 +3791,12 @@ func (c *ChatStreamEndEvent) GetExtraProperties() map[string]interface{} {
 }
 
 func (c *ChatStreamEndEvent) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetFinishReason sets the FinishReason field and marks it as non-optional;
@@ -3858,10 +3908,12 @@ func (c *ChatStreamEvent) GetExtraProperties() map[string]interface{} {
 }
 
 func (c *ChatStreamEvent) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 func (c *ChatStreamEvent) UnmarshalJSON(data []byte) error {
@@ -3986,7 +4038,7 @@ func (c ChatStreamRequestPromptTruncation) Ptr() *ChatStreamRequestPromptTruncat
 //
 // **Note**: This parameter is only compatible newer Cohere models, starting with [Command R 08-2024](https://docs.cohere.com/docs/command-r#august-2024-release) and [Command R+ 08-2024](https://docs.cohere.com/docs/command-r-plus#august-2024-release).
 //
-// **Note**: `command-r7b-12-2024` and newer models only support `"CONTEXTUAL"` and `"STRICT"` modes.
+// **Note**: [`command-r7b-12-2024`](https://docs.cohere.com/v2/docs/command-r7b) and newer models only support `"CONTEXTUAL"` and `"STRICT"` modes.
 //
 // Compatible Deployments: Cohere Platform, Azure, AWS Sagemaker/Bedrock, Private Deployments
 type ChatStreamRequestSafetyMode string
@@ -4044,10 +4096,12 @@ func (c *ChatStreamStartEvent) GetExtraProperties() map[string]interface{} {
 }
 
 func (c *ChatStreamStartEvent) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetGenerationId sets the GenerationId field and marks it as non-optional;
@@ -4129,10 +4183,12 @@ func (c *ChatTextGenerationEvent) GetExtraProperties() map[string]interface{} {
 }
 
 func (c *ChatTextGenerationEvent) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetText sets the Text field and marks it as non-optional;
@@ -4201,10 +4257,12 @@ func (c *ChatTextResponseFormat) GetExtraProperties() map[string]interface{} {
 }
 
 func (c *ChatTextResponseFormat) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 func (c *ChatTextResponseFormat) UnmarshalJSON(data []byte) error {
@@ -4287,10 +4345,12 @@ func (c *ChatToolCallsChunkEvent) GetExtraProperties() map[string]interface{} {
 }
 
 func (c *ChatToolCallsChunkEvent) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetToolCallDelta sets the ToolCallDelta field and marks it as non-optional;
@@ -4388,10 +4448,12 @@ func (c *ChatToolCallsGenerationEvent) GetExtraProperties() map[string]interface
 }
 
 func (c *ChatToolCallsGenerationEvent) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetText sets the Text field and marks it as non-optional;
@@ -4450,11 +4512,11 @@ func (c *ChatToolCallsGenerationEvent) String() string {
 	return fmt.Sprintf("%#v", c)
 }
 
-// Represents tool result in the chat history.
 var (
 	chatToolMessageFieldToolResults = big.NewInt(1 << 0)
 )
 
+// Represents tool result in the chat history.
 type ChatToolMessage struct {
 	ToolResults []*ToolResult `json:"tool_results,omitempty" url:"tool_results,omitempty"`
 
@@ -4480,10 +4542,12 @@ func (c *ChatToolMessage) GetExtraProperties() map[string]interface{} {
 }
 
 func (c *ChatToolMessage) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetToolResults sets the ToolResults field and marks it as non-optional;
@@ -4582,10 +4646,12 @@ func (c *CheckApiKeyResponse) GetExtraProperties() map[string]interface{} {
 }
 
 func (c *CheckApiKeyResponse) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetValid sets the Valid field and marks it as non-optional;
@@ -4689,10 +4755,12 @@ func (c *ClassifyExample) GetExtraProperties() map[string]interface{} {
 }
 
 func (c *ClassifyExample) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetText sets the Text field and marks it as non-optional;
@@ -4826,10 +4894,12 @@ func (c *ClassifyResponse) GetExtraProperties() map[string]interface{} {
 }
 
 func (c *ClassifyResponse) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetId sets the Id field and marks it as non-optional;
@@ -4994,10 +5064,12 @@ func (c *ClassifyResponseClassificationsItem) GetExtraProperties() map[string]in
 }
 
 func (c *ClassifyResponseClassificationsItem) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetId sets the Id field and marks it as non-optional;
@@ -5150,10 +5222,12 @@ func (c *ClassifyResponseClassificationsItemLabelsValue) GetExtraProperties() ma
 }
 
 func (c *ClassifyResponseClassificationsItemLabelsValue) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetConfidence sets the Confidence field and marks it as non-optional;
@@ -5244,10 +5318,12 @@ func (d *DetokenizeResponse) GetExtraProperties() map[string]interface{} {
 }
 
 func (d *DetokenizeResponse) require(field *big.Int) {
-	if d.explicitFields == nil {
-		d.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
 	}
-	d.explicitFields.Or(d.explicitFields, field)
+	next.Or(next, field)
+	d.explicitFields = next
 }
 
 // SetText sets the Text field and marks it as non-optional;
@@ -5383,10 +5459,12 @@ func (e *EmbedByTypeResponse) GetExtraProperties() map[string]interface{} {
 }
 
 func (e *EmbedByTypeResponse) require(field *big.Int) {
-	if e.explicitFields == nil {
-		e.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
 	}
-	e.explicitFields.Or(e.explicitFields, field)
+	next.Or(next, field)
+	e.explicitFields = next
 }
 
 // SetResponseType sets the ResponseType field and marks it as non-optional;
@@ -5473,7 +5551,6 @@ func (e *EmbedByTypeResponse) String() string {
 	return fmt.Sprintf("%#v", e)
 }
 
-// An object with different embedding types. The length of each embedding type array will be the same as the length of the original `texts` array.
 var (
 	embedByTypeResponseEmbeddingsFieldFloat   = big.NewInt(1 << 0)
 	embedByTypeResponseEmbeddingsFieldInt8    = big.NewInt(1 << 1)
@@ -5483,6 +5560,7 @@ var (
 	embedByTypeResponseEmbeddingsFieldBase64  = big.NewInt(1 << 5)
 )
 
+// An object with different embedding types. The length of each embedding type array will be the same as the length of the original `texts` array.
 type EmbedByTypeResponseEmbeddings struct {
 	// An array of float embeddings.
 	Float [][]float64 `json:"float,omitempty" url:"float,omitempty"`
@@ -5554,10 +5632,12 @@ func (e *EmbedByTypeResponseEmbeddings) GetExtraProperties() map[string]interfac
 }
 
 func (e *EmbedByTypeResponseEmbeddings) require(field *big.Int) {
-	if e.explicitFields == nil {
-		e.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
 	}
-	e.explicitFields.Or(e.explicitFields, field)
+	next.Or(next, field)
+	e.explicitFields = next
 }
 
 // SetFloat sets the Float field and marks it as non-optional;
@@ -5734,10 +5814,12 @@ func (e *EmbedFloatsResponse) GetExtraProperties() map[string]interface{} {
 }
 
 func (e *EmbedFloatsResponse) require(field *big.Int) {
-	if e.explicitFields == nil {
-		e.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
 	}
-	e.explicitFields.Or(e.explicitFields, field)
+	next.Or(next, field)
+	e.explicitFields = next
 }
 
 // SetId sets the Id field and marks it as non-optional;
@@ -5889,6 +5971,8 @@ type EmbedResponse struct {
 	ResponseType     string
 	EmbeddingsFloats *EmbedFloatsResponse
 	EmbeddingsByType *EmbedByTypeResponse
+
+	rawJSON json.RawMessage
 }
 
 func (e *EmbedResponse) GetResponseType() string {
@@ -5937,6 +6021,7 @@ func (e *EmbedResponse) UnmarshalJSON(data []byte) error {
 		}
 		e.EmbeddingsByType = value
 	}
+	e.rawJSON = json.RawMessage(data)
 	return nil
 }
 
@@ -5949,6 +6034,9 @@ func (e EmbedResponse) MarshalJSON() ([]byte, error) {
 	}
 	if e.EmbeddingsByType != nil {
 		return internal.MarshalJSONWithExtraProperty(e.EmbeddingsByType, "response_type", "embeddings_by_type")
+	}
+	if len(e.rawJSON) > 0 {
+		return e.rawJSON, nil
 	}
 	return nil, fmt.Errorf("type %T does not define a non-empty union type", e)
 }
@@ -5981,6 +6069,9 @@ func (e *EmbedResponse) validate() error {
 	}
 	if len(fields) == 0 {
 		if e.ResponseType != "" {
+			if len(e.rawJSON) > 0 {
+				return nil
+			}
 			return fmt.Errorf("type %T defines a discriminant set to %q but the field is not set", e, e.ResponseType)
 		}
 		return fmt.Errorf("type %T is empty", e)
@@ -6074,6 +6165,210 @@ func NewFinishReasonFromString(s string) (FinishReason, error) {
 
 func (f FinishReason) Ptr() *FinishReason {
 	return &f
+}
+
+var (
+	forbiddenErrorBodyFieldMessage = big.NewInt(1 << 0)
+	forbiddenErrorBodyFieldId      = big.NewInt(1 << 1)
+)
+
+type ForbiddenErrorBody struct {
+	Message *string `json:"message,omitempty" url:"message,omitempty"`
+	Id      *string `json:"id,omitempty" url:"id,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (f *ForbiddenErrorBody) GetMessage() *string {
+	if f == nil {
+		return nil
+	}
+	return f.Message
+}
+
+func (f *ForbiddenErrorBody) GetId() *string {
+	if f == nil {
+		return nil
+	}
+	return f.Id
+}
+
+func (f *ForbiddenErrorBody) GetExtraProperties() map[string]interface{} {
+	if f == nil {
+		return nil
+	}
+	return f.extraProperties
+}
+
+func (f *ForbiddenErrorBody) require(field *big.Int) {
+	next := new(big.Int)
+	if f.explicitFields != nil {
+		next.Set(f.explicitFields)
+	}
+	next.Or(next, field)
+	f.explicitFields = next
+}
+
+// SetMessage sets the Message field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (f *ForbiddenErrorBody) SetMessage(message *string) {
+	f.Message = message
+	f.require(forbiddenErrorBodyFieldMessage)
+}
+
+// SetId sets the Id field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (f *ForbiddenErrorBody) SetId(id *string) {
+	f.Id = id
+	f.require(forbiddenErrorBodyFieldId)
+}
+
+func (f *ForbiddenErrorBody) UnmarshalJSON(data []byte) error {
+	type unmarshaler ForbiddenErrorBody
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*f = ForbiddenErrorBody(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *f)
+	if err != nil {
+		return err
+	}
+	f.extraProperties = extraProperties
+	f.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (f *ForbiddenErrorBody) MarshalJSON() ([]byte, error) {
+	type embed ForbiddenErrorBody
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*f),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, f.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (f *ForbiddenErrorBody) String() string {
+	if f == nil {
+		return "<nil>"
+	}
+	if len(f.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(f.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(f); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", f)
+}
+
+var (
+	gatewayTimeoutErrorBodyFieldMessage = big.NewInt(1 << 0)
+	gatewayTimeoutErrorBodyFieldId      = big.NewInt(1 << 1)
+)
+
+type GatewayTimeoutErrorBody struct {
+	Message *string `json:"message,omitempty" url:"message,omitempty"`
+	Id      *string `json:"id,omitempty" url:"id,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (g *GatewayTimeoutErrorBody) GetMessage() *string {
+	if g == nil {
+		return nil
+	}
+	return g.Message
+}
+
+func (g *GatewayTimeoutErrorBody) GetId() *string {
+	if g == nil {
+		return nil
+	}
+	return g.Id
+}
+
+func (g *GatewayTimeoutErrorBody) GetExtraProperties() map[string]interface{} {
+	if g == nil {
+		return nil
+	}
+	return g.extraProperties
+}
+
+func (g *GatewayTimeoutErrorBody) require(field *big.Int) {
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
+	}
+	next.Or(next, field)
+	g.explicitFields = next
+}
+
+// SetMessage sets the Message field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GatewayTimeoutErrorBody) SetMessage(message *string) {
+	g.Message = message
+	g.require(gatewayTimeoutErrorBodyFieldMessage)
+}
+
+// SetId sets the Id field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GatewayTimeoutErrorBody) SetId(id *string) {
+	g.Id = id
+	g.require(gatewayTimeoutErrorBodyFieldId)
+}
+
+func (g *GatewayTimeoutErrorBody) UnmarshalJSON(data []byte) error {
+	type unmarshaler GatewayTimeoutErrorBody
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*g = GatewayTimeoutErrorBody(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *g)
+	if err != nil {
+		return err
+	}
+	g.extraProperties = extraProperties
+	g.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (g *GatewayTimeoutErrorBody) MarshalJSON() ([]byte, error) {
+	type embed GatewayTimeoutErrorBody
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*g),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, g.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (g *GatewayTimeoutErrorBody) String() string {
+	if g == nil {
+		return "<nil>"
+	}
+	if len(g.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(g.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(g); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", g)
 }
 
 // One of `GENERATION|NONE` to specify how and if the token likelihoods are returned with the response. Defaults to `NONE`.
@@ -6183,10 +6478,12 @@ func (g *GenerateStreamEnd) GetExtraProperties() map[string]interface{} {
 }
 
 func (g *GenerateStreamEnd) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetIsFinished sets the IsFinished field and marks it as non-optional;
@@ -6299,10 +6596,12 @@ func (g *GenerateStreamEndResponse) GetExtraProperties() map[string]interface{} 
 }
 
 func (g *GenerateStreamEndResponse) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetId sets the Id field and marks it as non-optional;
@@ -6426,10 +6725,12 @@ func (g *GenerateStreamError) GetExtraProperties() map[string]interface{} {
 }
 
 func (g *GenerateStreamError) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetIndex sets the Index field and marks it as non-optional;
@@ -6519,10 +6820,12 @@ func (g *GenerateStreamEvent) GetExtraProperties() map[string]interface{} {
 }
 
 func (g *GenerateStreamEvent) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 func (g *GenerateStreamEvent) UnmarshalJSON(data []byte) error {
@@ -6676,10 +6979,12 @@ func (g *GenerateStreamText) GetExtraProperties() map[string]interface{} {
 }
 
 func (g *GenerateStreamText) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetText sets the Text field and marks it as non-optional;
@@ -6751,6 +7056,8 @@ type GenerateStreamedResponse struct {
 	TextGeneration *GenerateStreamText
 	StreamEnd      *GenerateStreamEnd
 	StreamError    *GenerateStreamError
+
+	rawJSON json.RawMessage
 }
 
 func (g *GenerateStreamedResponse) GetEventType() string {
@@ -6812,6 +7119,7 @@ func (g *GenerateStreamedResponse) UnmarshalJSON(data []byte) error {
 		}
 		g.StreamError = value
 	}
+	g.rawJSON = json.RawMessage(data)
 	return nil
 }
 
@@ -6827,6 +7135,9 @@ func (g GenerateStreamedResponse) MarshalJSON() ([]byte, error) {
 	}
 	if g.StreamError != nil {
 		return internal.MarshalJSONWithExtraProperty(g.StreamError, "event_type", "stream-error")
+	}
+	if len(g.rawJSON) > 0 {
+		return g.rawJSON, nil
 	}
 	return nil, fmt.Errorf("type %T does not define a non-empty union type", g)
 }
@@ -6866,6 +7177,9 @@ func (g *GenerateStreamedResponse) validate() error {
 	}
 	if len(fields) == 0 {
 		if g.EventType != "" {
+			if len(g.rawJSON) > 0 {
+				return nil
+			}
 			return fmt.Errorf("type %T defines a discriminant set to %q but the field is not set", g, g.EventType)
 		}
 		return fmt.Errorf("type %T is empty", g)
@@ -6945,10 +7259,12 @@ func (g *Generation) GetExtraProperties() map[string]interface{} {
 }
 
 func (g *Generation) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetId sets the Id field and marks it as non-optional;
@@ -7081,10 +7397,12 @@ func (i *Image) GetExtraProperties() map[string]interface{} {
 }
 
 func (i *Image) require(field *big.Int) {
-	if i.explicitFields == nil {
-		i.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if i.explicitFields != nil {
+		next.Set(i.explicitFields)
 	}
-	i.explicitFields.Or(i.explicitFields, field)
+	next.Or(next, field)
+	i.explicitFields = next
 }
 
 // SetWidth sets the Width field and marks it as non-optional;
@@ -7158,6 +7476,210 @@ func (i *Image) String() string {
 }
 
 var (
+	internalServerErrorBodyFieldMessage = big.NewInt(1 << 0)
+	internalServerErrorBodyFieldId      = big.NewInt(1 << 1)
+)
+
+type InternalServerErrorBody struct {
+	Message *string `json:"message,omitempty" url:"message,omitempty"`
+	Id      *string `json:"id,omitempty" url:"id,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (i *InternalServerErrorBody) GetMessage() *string {
+	if i == nil {
+		return nil
+	}
+	return i.Message
+}
+
+func (i *InternalServerErrorBody) GetId() *string {
+	if i == nil {
+		return nil
+	}
+	return i.Id
+}
+
+func (i *InternalServerErrorBody) GetExtraProperties() map[string]interface{} {
+	if i == nil {
+		return nil
+	}
+	return i.extraProperties
+}
+
+func (i *InternalServerErrorBody) require(field *big.Int) {
+	next := new(big.Int)
+	if i.explicitFields != nil {
+		next.Set(i.explicitFields)
+	}
+	next.Or(next, field)
+	i.explicitFields = next
+}
+
+// SetMessage sets the Message field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InternalServerErrorBody) SetMessage(message *string) {
+	i.Message = message
+	i.require(internalServerErrorBodyFieldMessage)
+}
+
+// SetId sets the Id field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InternalServerErrorBody) SetId(id *string) {
+	i.Id = id
+	i.require(internalServerErrorBodyFieldId)
+}
+
+func (i *InternalServerErrorBody) UnmarshalJSON(data []byte) error {
+	type unmarshaler InternalServerErrorBody
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*i = InternalServerErrorBody(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *i)
+	if err != nil {
+		return err
+	}
+	i.extraProperties = extraProperties
+	i.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (i *InternalServerErrorBody) MarshalJSON() ([]byte, error) {
+	type embed InternalServerErrorBody
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*i),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, i.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (i *InternalServerErrorBody) String() string {
+	if i == nil {
+		return "<nil>"
+	}
+	if len(i.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(i.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(i); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", i)
+}
+
+var (
+	invalidTokenErrorBodyFieldMessage = big.NewInt(1 << 0)
+	invalidTokenErrorBodyFieldId      = big.NewInt(1 << 1)
+)
+
+type InvalidTokenErrorBody struct {
+	Message *string `json:"message,omitempty" url:"message,omitempty"`
+	Id      *string `json:"id,omitempty" url:"id,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (i *InvalidTokenErrorBody) GetMessage() *string {
+	if i == nil {
+		return nil
+	}
+	return i.Message
+}
+
+func (i *InvalidTokenErrorBody) GetId() *string {
+	if i == nil {
+		return nil
+	}
+	return i.Id
+}
+
+func (i *InvalidTokenErrorBody) GetExtraProperties() map[string]interface{} {
+	if i == nil {
+		return nil
+	}
+	return i.extraProperties
+}
+
+func (i *InvalidTokenErrorBody) require(field *big.Int) {
+	next := new(big.Int)
+	if i.explicitFields != nil {
+		next.Set(i.explicitFields)
+	}
+	next.Or(next, field)
+	i.explicitFields = next
+}
+
+// SetMessage sets the Message field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvalidTokenErrorBody) SetMessage(message *string) {
+	i.Message = message
+	i.require(invalidTokenErrorBodyFieldMessage)
+}
+
+// SetId sets the Id field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvalidTokenErrorBody) SetId(id *string) {
+	i.Id = id
+	i.require(invalidTokenErrorBodyFieldId)
+}
+
+func (i *InvalidTokenErrorBody) UnmarshalJSON(data []byte) error {
+	type unmarshaler InvalidTokenErrorBody
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*i = InvalidTokenErrorBody(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *i)
+	if err != nil {
+		return err
+	}
+	i.extraProperties = extraProperties
+	i.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (i *InvalidTokenErrorBody) MarshalJSON() ([]byte, error) {
+	type embed InvalidTokenErrorBody
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*i),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, i.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (i *InvalidTokenErrorBody) String() string {
+	if i == nil {
+		return "<nil>"
+	}
+	if len(i.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(i.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(i); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", i)
+}
+
+var (
 	jsonResponseFormatFieldSchema = big.NewInt(1 << 0)
 )
 
@@ -7202,10 +7724,12 @@ func (j *JsonResponseFormat) GetExtraProperties() map[string]interface{} {
 }
 
 func (j *JsonResponseFormat) require(field *big.Int) {
-	if j.explicitFields == nil {
-		j.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if j.explicitFields != nil {
+		next.Set(j.explicitFields)
 	}
-	j.explicitFields.Or(j.explicitFields, field)
+	next.Or(next, field)
+	j.explicitFields = next
 }
 
 // SetSchema sets the Schema field and marks it as non-optional;
@@ -7263,6 +7787,8 @@ type Message struct {
 	System  *ChatMessage
 	User    *ChatMessage
 	Tool    *ChatToolMessage
+
+	rawJSON json.RawMessage
 }
 
 func (m *Message) GetRole() string {
@@ -7337,6 +7863,7 @@ func (m *Message) UnmarshalJSON(data []byte) error {
 		}
 		m.Tool = value
 	}
+	m.rawJSON = json.RawMessage(data)
 	return nil
 }
 
@@ -7355,6 +7882,9 @@ func (m Message) MarshalJSON() ([]byte, error) {
 	}
 	if m.Tool != nil {
 		return internal.MarshalJSONWithExtraProperty(m.Tool, "role", "TOOL")
+	}
+	if len(m.rawJSON) > 0 {
+		return m.rawJSON, nil
 	}
 	return nil, fmt.Errorf("type %T does not define a non-empty union type", m)
 }
@@ -7401,6 +7931,9 @@ func (m *Message) validate() error {
 	}
 	if len(fields) == 0 {
 		if m.Role != "" {
+			if len(m.rawJSON) > 0 {
+				return nil
+			}
 			return fmt.Errorf("type %T defines a discriminant set to %q but the field is not set", m, m.Role)
 		}
 		return fmt.Errorf("type %T is empty", m)
@@ -7559,10 +8092,12 @@ func (n *NonStreamedChatResponse) GetExtraProperties() map[string]interface{} {
 }
 
 func (n *NonStreamedChatResponse) require(field *big.Int) {
-	if n.explicitFields == nil {
-		n.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if n.explicitFields != nil {
+		next.Set(n.explicitFields)
 	}
-	n.explicitFields.Or(n.explicitFields, field)
+	next.Or(next, field)
+	n.explicitFields = next
 }
 
 // SetText sets the Text field and marks it as non-optional;
@@ -7691,6 +8226,108 @@ func (n *NonStreamedChatResponse) String() string {
 	return fmt.Sprintf("%#v", n)
 }
 
+var (
+	notImplementedErrorBodyFieldMessage = big.NewInt(1 << 0)
+	notImplementedErrorBodyFieldId      = big.NewInt(1 << 1)
+)
+
+type NotImplementedErrorBody struct {
+	Message *string `json:"message,omitempty" url:"message,omitempty"`
+	Id      *string `json:"id,omitempty" url:"id,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (n *NotImplementedErrorBody) GetMessage() *string {
+	if n == nil {
+		return nil
+	}
+	return n.Message
+}
+
+func (n *NotImplementedErrorBody) GetId() *string {
+	if n == nil {
+		return nil
+	}
+	return n.Id
+}
+
+func (n *NotImplementedErrorBody) GetExtraProperties() map[string]interface{} {
+	if n == nil {
+		return nil
+	}
+	return n.extraProperties
+}
+
+func (n *NotImplementedErrorBody) require(field *big.Int) {
+	next := new(big.Int)
+	if n.explicitFields != nil {
+		next.Set(n.explicitFields)
+	}
+	next.Or(next, field)
+	n.explicitFields = next
+}
+
+// SetMessage sets the Message field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (n *NotImplementedErrorBody) SetMessage(message *string) {
+	n.Message = message
+	n.require(notImplementedErrorBodyFieldMessage)
+}
+
+// SetId sets the Id field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (n *NotImplementedErrorBody) SetId(id *string) {
+	n.Id = id
+	n.require(notImplementedErrorBodyFieldId)
+}
+
+func (n *NotImplementedErrorBody) UnmarshalJSON(data []byte) error {
+	type unmarshaler NotImplementedErrorBody
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*n = NotImplementedErrorBody(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *n)
+	if err != nil {
+		return err
+	}
+	n.extraProperties = extraProperties
+	n.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (n *NotImplementedErrorBody) MarshalJSON() ([]byte, error) {
+	type embed NotImplementedErrorBody
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*n),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, n.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (n *NotImplementedErrorBody) String() string {
+	if n == nil {
+		return "<nil>"
+	}
+	if len(n.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(n.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(n); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", n)
+}
+
 type RerankDocument = map[string]string
 
 type RerankRequestDocumentsItem struct {
@@ -7803,10 +8440,12 @@ func (r *RerankResponse) GetExtraProperties() map[string]interface{} {
 }
 
 func (r *RerankResponse) require(field *big.Int) {
-	if r.explicitFields == nil {
-		r.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if r.explicitFields != nil {
+		next.Set(r.explicitFields)
 	}
-	r.explicitFields.Or(r.explicitFields, field)
+	next.Or(next, field)
+	r.explicitFields = next
 }
 
 // SetId sets the Id field and marks it as non-optional;
@@ -7922,10 +8561,12 @@ func (r *RerankResponseResultsItem) GetExtraProperties() map[string]interface{} 
 }
 
 func (r *RerankResponseResultsItem) require(field *big.Int) {
-	if r.explicitFields == nil {
-		r.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if r.explicitFields != nil {
+		next.Set(r.explicitFields)
 	}
-	r.explicitFields.Or(r.explicitFields, field)
+	next.Or(next, field)
+	r.explicitFields = next
 }
 
 // SetDocument sets the Document field and marks it as non-optional;
@@ -7991,11 +8632,11 @@ func (r *RerankResponseResultsItem) String() string {
 	return fmt.Sprintf("%#v", r)
 }
 
-// If `return_documents` is set as `false` this will return none, if `true` it will return the documents passed in
 var (
 	rerankResponseResultsItemDocumentFieldText = big.NewInt(1 << 0)
 )
 
+// If `return_documents` is set as `false` this will return none, if `true` it will return the documents passed in
 type RerankResponseResultsItemDocument struct {
 	// The text of the document to rerank
 	Text string `json:"text" url:"text"`
@@ -8022,10 +8663,12 @@ func (r *RerankResponseResultsItemDocument) GetExtraProperties() map[string]inte
 }
 
 func (r *RerankResponseResultsItemDocument) require(field *big.Int) {
-	if r.explicitFields == nil {
-		r.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if r.explicitFields != nil {
+		next.Set(r.explicitFields)
 	}
-	r.explicitFields.Or(r.explicitFields, field)
+	next.Or(next, field)
+	r.explicitFields = next
 }
 
 // SetText sets the Text field and marks it as non-optional;
@@ -8089,6 +8732,8 @@ type ResponseFormat struct {
 	Type       string
 	Text       *ChatTextResponseFormat
 	JsonObject *JsonResponseFormat
+
+	rawJSON json.RawMessage
 }
 
 func (r *ResponseFormat) GetType() string {
@@ -8137,6 +8782,7 @@ func (r *ResponseFormat) UnmarshalJSON(data []byte) error {
 		}
 		r.JsonObject = value
 	}
+	r.rawJSON = json.RawMessage(data)
 	return nil
 }
 
@@ -8149,6 +8795,9 @@ func (r ResponseFormat) MarshalJSON() ([]byte, error) {
 	}
 	if r.JsonObject != nil {
 		return internal.MarshalJSONWithExtraProperty(r.JsonObject, "type", "json_object")
+	}
+	if len(r.rawJSON) > 0 {
+		return r.rawJSON, nil
 	}
 	return nil, fmt.Errorf("type %T does not define a non-empty union type", r)
 }
@@ -8181,6 +8830,9 @@ func (r *ResponseFormat) validate() error {
 	}
 	if len(fields) == 0 {
 		if r.Type != "" {
+			if len(r.rawJSON) > 0 {
+				return nil
+			}
 			return fmt.Errorf("type %T defines a discriminant set to %q but the field is not set", r, r.Type)
 		}
 		return fmt.Errorf("type %T is empty", r)
@@ -8269,10 +8921,12 @@ func (s *SingleGeneration) GetExtraProperties() map[string]interface{} {
 }
 
 func (s *SingleGeneration) require(field *big.Int) {
-	if s.explicitFields == nil {
-		s.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if s.explicitFields != nil {
+		next.Set(s.explicitFields)
 	}
-	s.explicitFields.Or(s.explicitFields, field)
+	next.Or(next, field)
+	s.explicitFields = next
 }
 
 // SetId sets the Id field and marks it as non-optional;
@@ -8410,10 +9064,12 @@ func (s *SingleGenerationInStream) GetExtraProperties() map[string]interface{} {
 }
 
 func (s *SingleGenerationInStream) require(field *big.Int) {
-	if s.explicitFields == nil {
-		s.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if s.explicitFields != nil {
+		next.Set(s.explicitFields)
 	}
-	s.explicitFields.Or(s.explicitFields, field)
+	next.Or(next, field)
+	s.explicitFields = next
 }
 
 // SetId sets the Id field and marks it as non-optional;
@@ -8524,10 +9180,12 @@ func (s *SingleGenerationTokenLikelihoodsItem) GetExtraProperties() map[string]i
 }
 
 func (s *SingleGenerationTokenLikelihoodsItem) require(field *big.Int) {
-	if s.explicitFields == nil {
-		s.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if s.explicitFields != nil {
+		next.Set(s.explicitFields)
 	}
-	s.explicitFields.Or(s.explicitFields, field)
+	next.Or(next, field)
+	s.explicitFields = next
 }
 
 // SetToken sets the Token field and marks it as non-optional;
@@ -8598,6 +9256,8 @@ type StreamedChatResponse struct {
 	StreamEnd               *ChatStreamEndEvent
 	ToolCallsChunk          *ChatToolCallsChunkEvent
 	Debug                   *ChatDebugEvent
+
+	rawJSON json.RawMessage
 }
 
 func (s *StreamedChatResponse) GetEventType() string {
@@ -8737,6 +9397,7 @@ func (s *StreamedChatResponse) UnmarshalJSON(data []byte) error {
 		}
 		s.Debug = value
 	}
+	s.rawJSON = json.RawMessage(data)
 	return nil
 }
 
@@ -8770,6 +9431,9 @@ func (s StreamedChatResponse) MarshalJSON() ([]byte, error) {
 	}
 	if s.Debug != nil {
 		return internal.MarshalJSONWithExtraProperty(s.Debug, "event_type", "debug")
+	}
+	if len(s.rawJSON) > 0 {
+		return s.rawJSON, nil
 	}
 	return nil, fmt.Errorf("type %T does not define a non-empty union type", s)
 }
@@ -8851,6 +9515,9 @@ func (s *StreamedChatResponse) validate() error {
 	}
 	if len(fields) == 0 {
 		if s.EventType != "" {
+			if len(s.rawJSON) > 0 {
+				return nil
+			}
 			return fmt.Errorf("type %T defines a discriminant set to %q but the field is not set", s, s.EventType)
 		}
 		return fmt.Errorf("type %T is empty", s)
@@ -8996,10 +9663,12 @@ func (s *SummarizeResponse) GetExtraProperties() map[string]interface{} {
 }
 
 func (s *SummarizeResponse) require(field *big.Int) {
-	if s.explicitFields == nil {
-		s.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if s.explicitFields != nil {
+		next.Set(s.explicitFields)
 	}
-	s.explicitFields.Or(s.explicitFields, field)
+	next.Or(next, field)
+	s.explicitFields = next
 }
 
 // SetId sets the Id field and marks it as non-optional;
@@ -9113,10 +9782,12 @@ func (t *TokenizeResponse) GetExtraProperties() map[string]interface{} {
 }
 
 func (t *TokenizeResponse) require(field *big.Int) {
-	if t.explicitFields == nil {
-		t.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if t.explicitFields != nil {
+		next.Set(t.explicitFields)
 	}
-	t.explicitFields.Or(t.explicitFields, field)
+	next.Or(next, field)
+	t.explicitFields = next
 }
 
 // SetTokens sets the Tokens field and marks it as non-optional;
@@ -9243,10 +9914,12 @@ func (t *Tool) GetExtraProperties() map[string]interface{} {
 }
 
 func (t *Tool) require(field *big.Int) {
-	if t.explicitFields == nil {
-		t.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if t.explicitFields != nil {
+		next.Set(t.explicitFields)
 	}
-	t.explicitFields.Or(t.explicitFields, field)
+	next.Or(next, field)
+	t.explicitFields = next
 }
 
 // SetName sets the Name field and marks it as non-optional;
@@ -9312,12 +9985,12 @@ func (t *Tool) String() string {
 	return fmt.Sprintf("%#v", t)
 }
 
-// Contains the tool calls generated by the model. Use it to invoke your tools.
 var (
 	toolCallFieldName       = big.NewInt(1 << 0)
 	toolCallFieldParameters = big.NewInt(1 << 1)
 )
 
+// Contains the tool calls generated by the model. Use it to invoke your tools.
 type ToolCall struct {
 	// Name of the tool to call.
 	Name string `json:"name" url:"name"`
@@ -9353,10 +10026,12 @@ func (t *ToolCall) GetExtraProperties() map[string]interface{} {
 }
 
 func (t *ToolCall) require(field *big.Int) {
-	if t.explicitFields == nil {
-		t.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if t.explicitFields != nil {
+		next.Set(t.explicitFields)
 	}
-	t.explicitFields.Or(t.explicitFields, field)
+	next.Or(next, field)
+	t.explicitFields = next
 }
 
 // SetName sets the Name field and marks it as non-optional;
@@ -9415,7 +10090,6 @@ func (t *ToolCall) String() string {
 	return fmt.Sprintf("%#v", t)
 }
 
-// Contains the chunk of the tool call generation in the stream.
 var (
 	toolCallDeltaFieldName       = big.NewInt(1 << 0)
 	toolCallDeltaFieldIndex      = big.NewInt(1 << 1)
@@ -9423,6 +10097,7 @@ var (
 	toolCallDeltaFieldText       = big.NewInt(1 << 3)
 )
 
+// Contains the chunk of the tool call generation in the stream.
 type ToolCallDelta struct {
 	// Name of the tool call
 	Name *string `json:"name,omitempty" url:"name,omitempty"`
@@ -9476,10 +10151,12 @@ func (t *ToolCallDelta) GetExtraProperties() map[string]interface{} {
 }
 
 func (t *ToolCallDelta) require(field *big.Int) {
-	if t.explicitFields == nil {
-		t.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if t.explicitFields != nil {
+		next.Set(t.explicitFields)
 	}
-	t.explicitFields.Or(t.explicitFields, field)
+	next.Or(next, field)
+	t.explicitFields = next
 }
 
 // SetName sets the Name field and marks it as non-optional;
@@ -9602,10 +10279,12 @@ func (t *ToolParameterDefinitionsValue) GetExtraProperties() map[string]interfac
 }
 
 func (t *ToolParameterDefinitionsValue) require(field *big.Int) {
-	if t.explicitFields == nil {
-		t.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if t.explicitFields != nil {
+		next.Set(t.explicitFields)
 	}
-	t.explicitFields.Or(t.explicitFields, field)
+	next.Or(next, field)
+	t.explicitFields = next
 }
 
 // SetDescription sets the Description field and marks it as non-optional;
@@ -9709,10 +10388,12 @@ func (t *ToolResult) GetExtraProperties() map[string]interface{} {
 }
 
 func (t *ToolResult) require(field *big.Int) {
-	if t.explicitFields == nil {
-		t.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if t.explicitFields != nil {
+		next.Set(t.explicitFields)
 	}
-	t.explicitFields.Or(t.explicitFields, field)
+	next.Or(next, field)
+	t.explicitFields = next
 }
 
 // SetCall sets the Call field and marks it as non-optional;
@@ -9769,4 +10450,106 @@ func (t *ToolResult) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", t)
+}
+
+var (
+	unprocessableEntityErrorBodyFieldMessage = big.NewInt(1 << 0)
+	unprocessableEntityErrorBodyFieldId      = big.NewInt(1 << 1)
+)
+
+type UnprocessableEntityErrorBody struct {
+	Message *string `json:"message,omitempty" url:"message,omitempty"`
+	Id      *string `json:"id,omitempty" url:"id,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (u *UnprocessableEntityErrorBody) GetMessage() *string {
+	if u == nil {
+		return nil
+	}
+	return u.Message
+}
+
+func (u *UnprocessableEntityErrorBody) GetId() *string {
+	if u == nil {
+		return nil
+	}
+	return u.Id
+}
+
+func (u *UnprocessableEntityErrorBody) GetExtraProperties() map[string]interface{} {
+	if u == nil {
+		return nil
+	}
+	return u.extraProperties
+}
+
+func (u *UnprocessableEntityErrorBody) require(field *big.Int) {
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
+	}
+	next.Or(next, field)
+	u.explicitFields = next
+}
+
+// SetMessage sets the Message field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UnprocessableEntityErrorBody) SetMessage(message *string) {
+	u.Message = message
+	u.require(unprocessableEntityErrorBodyFieldMessage)
+}
+
+// SetId sets the Id field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UnprocessableEntityErrorBody) SetId(id *string) {
+	u.Id = id
+	u.require(unprocessableEntityErrorBodyFieldId)
+}
+
+func (u *UnprocessableEntityErrorBody) UnmarshalJSON(data []byte) error {
+	type unmarshaler UnprocessableEntityErrorBody
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*u = UnprocessableEntityErrorBody(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *u)
+	if err != nil {
+		return err
+	}
+	u.extraProperties = extraProperties
+	u.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (u *UnprocessableEntityErrorBody) MarshalJSON() ([]byte, error) {
+	type embed UnprocessableEntityErrorBody
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*u),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (u *UnprocessableEntityErrorBody) String() string {
+	if u == nil {
+		return "<nil>"
+	}
+	if len(u.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(u.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(u); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", u)
 }

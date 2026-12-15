@@ -30,14 +30,30 @@ func NewClient(options *core.RequestOptions) *Client {
 		baseURL:         options.BaseURL,
 		caller: internal.NewCaller(
 			&internal.CallerParams{
-				Client:      options.HTTPClient,
-				MaxAttempts: options.MaxAttempts,
+				Client:         options.HTTPClient,
+				MaxAttempts:    options.MaxAttempts,
+				DisableRetries: options.DisableRetries,
 			},
 		),
 	}
 }
 
 // Returns a list of connectors ordered by descending creation date (newer first). See ['Managing your Connector'](https://docs.cohere.com/docs/managing-your-connector) for more information.
+//
+// Example:
+//
+//	request := &v2.ConnectorsListRequest{
+//	    Limit: v2.Float64(
+//	        1.1,
+//	    ),
+//	    Offset: v2.Float64(
+//	        1.1,
+//	    ),
+//	}
+//	_, err := client.Connectors.List(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) List(
 	ctx context.Context,
 	request *v2.ConnectorsListRequest,
@@ -55,6 +71,17 @@ func (c *Client) List(
 }
 
 // Creates a new connector. The connector is tested during registration and will cancel registration when the test is unsuccessful. See ['Creating and Deploying a Connector'](https://docs.cohere.com/v1/docs/creating-and-deploying-a-connector) for more information.
+//
+// Example:
+//
+//	request := &v2.CreateConnectorRequest{
+//	    Name: "name",
+//	    Url: "url",
+//	}
+//	_, err := client.Connectors.Create(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) Create(
 	ctx context.Context,
 	request *v2.CreateConnectorRequest,
@@ -72,6 +99,13 @@ func (c *Client) Create(
 }
 
 // Retrieve a connector by ID. See ['Connectors'](https://docs.cohere.com/docs/connectors) for more information.
+//
+// Example:
+//
+//	_, err := client.Connectors.Get(
+//	    context.TODO(),
+//	    "id",
+//	)
 func (c *Client) Get(
 	ctx context.Context,
 	// The ID of the connector to retrieve.
@@ -90,6 +124,13 @@ func (c *Client) Get(
 }
 
 // Delete a connector by ID. See ['Connectors'](https://docs.cohere.com/docs/connectors) for more information.
+//
+// Example:
+//
+//	_, err := client.Connectors.Delete(
+//	    context.TODO(),
+//	    "id",
+//	)
 func (c *Client) Delete(
 	ctx context.Context,
 	// The ID of the connector to delete.
@@ -108,6 +149,15 @@ func (c *Client) Delete(
 }
 
 // Update a connector by ID. Omitted fields will not be updated. See ['Managing your Connector'](https://docs.cohere.com/docs/managing-your-connector) for more information.
+//
+// Example:
+//
+//	request := &v2.UpdateConnectorRequest{}
+//	_, err := client.Connectors.Update(
+//	    context.TODO(),
+//	    "id",
+//	    request,
+//	)
 func (c *Client) Update(
 	ctx context.Context,
 	// The ID of the connector to update.
@@ -128,6 +178,19 @@ func (c *Client) Update(
 }
 
 // Authorize the connector with the given ID for the connector oauth app.  See ['Connector Authentication'](https://docs.cohere.com/docs/connector-authentication) for more information.
+//
+// Example:
+//
+//	request := &v2.ConnectorsOAuthAuthorizeRequest{
+//	    AfterTokenRedirect: v2.String(
+//	        "after_token_redirect",
+//	    ),
+//	}
+//	_, err := client.Connectors.OAuthAuthorize(
+//	    context.TODO(),
+//	    "id",
+//	    request,
+//	)
 func (c *Client) OAuthAuthorize(
 	ctx context.Context,
 	// The ID of the connector to authorize.

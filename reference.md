@@ -29,16 +29,15 @@ To learn how to use the Chat API and RAG follow our [Text Generation guides](htt
 
 ```go
 request := &v2.ChatStreamRequest{
-        Model: v2.String(
-            "command-a-03-2025",
-        ),
-        Message: "hello!",
-    }
-client.ChatStream(
-        context.TODO(),
-        request,
-    )
+    Message: "hello!",
+    Model: v2.String(
+        "command-a-03-2025",
+    ),
 }
+_, err := client.ChatStream(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -445,7 +444,7 @@ Safety modes are not yet configurable in combination with `tools`, `tool_results
 
 **Note**: This parameter is only compatible newer Cohere models, starting with [Command R 08-2024](https://docs.cohere.com/docs/command-r#august-2024-release) and [Command R+ 08-2024](https://docs.cohere.com/docs/command-r-plus#august-2024-release).
 
-**Note**: `command-r7b-12-2024` and newer models only support `"CONTEXTUAL"` and `"STRICT"` modes.
+**Note**: [`command-r7b-12-2024`](https://docs.cohere.com/v2/docs/command-r7b) and newer models only support `"CONTEXTUAL"` and `"STRICT"` modes.
 
 Compatible Deployments: Cohere Platform, Azure, AWS Sagemaker/Bedrock, Private Deployments
     
@@ -487,17 +486,16 @@ To learn how to use the Chat API and RAG follow our [Text Generation guides](htt
 <dd>
 
 ```go
-request := &v2.ChatStreamRequest{
-        Model: v2.String(
-            "command-a-03-2025",
-        ),
-        Message: "Tell me about LLMs",
-    }
-client.ChatStream(
-        context.TODO(),
-        request,
-    )
+request := &v2.ChatRequest{
+    Message: "Tell me about LLMs",
+    Model: v2.String(
+        "command-a-03-2025",
+    ),
 }
+_, err := client.Chat(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -904,7 +902,7 @@ Safety modes are not yet configurable in combination with `tools`, `tool_results
 
 **Note**: This parameter is only compatible newer Cohere models, starting with [Command R 08-2024](https://docs.cohere.com/docs/command-r#august-2024-release) and [Command R+ 08-2024](https://docs.cohere.com/docs/command-r-plus#august-2024-release).
 
-**Note**: `command-r7b-12-2024` and newer models only support `"CONTEXTUAL"` and `"STRICT"` modes.
+**Note**: [`command-r7b-12-2024`](https://docs.cohere.com/v2/docs/command-r7b) and newer models only support `"CONTEXTUAL"` and `"STRICT"` modes.
 
 Compatible Deployments: Cohere Platform, Azure, AWS Sagemaker/Bedrock, Private Deployments
     
@@ -949,13 +947,12 @@ Generates realistic text conditioned on a given input.
 
 ```go
 request := &v2.GenerateStreamRequest{
-        Prompt: "Please explain to me how LLMs work",
-    }
-client.GenerateStream(
-        context.TODO(),
-        request,
-    )
+    Prompt: "Please explain to me how LLMs work",
 }
+_, err := client.GenerateStream(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -983,7 +980,7 @@ Note: The prompt will be pre-processed and modified before reaching the model.
 
 **model:** `*string` 
 
-The identifier of the model to generate with. Currently available models are `command` (default), `command-nightly` (experimental), `command-light`, and `command-light-nightly` (experimental).
+The identifier of the model to generate with. See the available [Cohere models](https://docs.cohere.com/docs/models).
 Smaller, "light" models are faster, while larger models will perform better. [Custom models](https://docs.cohere.com/docs/training-custom-models) can also be supplied with their full ID.
     
 </dd>
@@ -1200,14 +1197,13 @@ Generates realistic text conditioned on a given input.
 <dd>
 
 ```go
-request := &v2.GenerateStreamRequest{
-        Prompt: "Please explain to me how LLMs work",
-    }
-client.GenerateStream(
-        context.TODO(),
-        request,
-    )
+request := &v2.GenerateRequest{
+    Prompt: "Please explain to me how LLMs work",
 }
+_, err := client.Generate(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -1235,7 +1231,7 @@ Note: The prompt will be pre-processed and modified before reaching the model.
 
 **model:** `*string` 
 
-The identifier of the model to generate with. Currently available models are `command` (default), `command-nightly` (experimental), `command-light`, and `command-light-nightly` (experimental).
+The identifier of the model to generate with. See the available [Cohere models](https://docs.cohere.com/docs/models).
 Smaller, "light" models are faster, while larger models will perform better. [Custom models](https://docs.cohere.com/docs/training-custom-models) can also be supplied with their full ID.
     
 </dd>
@@ -1454,20 +1450,19 @@ If you want to learn more how to use the embedding model, have a look at the [Se
 
 ```go
 request := &v2.EmbedRequest{
-        Texts: []string{
-            "hello",
-            "goodbye",
-        },
-        Model: v2.String(
-            "embed-v5.0-fast",
-        ),
-        InputType: v2.EmbedInputTypeSearchDocument.Ptr(),
-    }
-client.Embed(
-        context.TODO(),
-        request,
-    )
+    Texts: []string{
+        "hello",
+        "goodbye",
+    },
+    Model: v2.String(
+        "embed-v5.0-fast",
+    ),
+    InputType: v2.EmbedInputTypeSearchDocument.Ptr(),
 }
+_, err := client.Embed(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -1524,7 +1519,7 @@ For **Embed v4.0 and newer** models, there is no limit on the number of images p
 <dl>
 <dd>
 
-**embeddingTypes:** `[]*v2.EmbeddingType` 
+**embeddingTypes:** `[]v2.EmbeddingType` 
 
 Specifies the types of embeddings you want to get back. Not required and default is None, which returns the Embed Floats response type. Can be one or more of the following types.
 
@@ -1586,46 +1581,45 @@ This endpoint takes in a query and a list of texts and produces an ordered array
 
 ```go
 request := &v2.RerankRequest{
-        Documents: []*v2.RerankRequestDocumentsItem{
-            &v2.RerankRequestDocumentsItem{
-                RerankDocument: map[string]string{
-                    "text": "Carson City is the capital city of the American state of Nevada.",
-                },
-            },
-            &v2.RerankRequestDocumentsItem{
-                RerankDocument: map[string]string{
-                    "text": "The Commonwealth of the Northern Mariana Islands is a group of islands in the Pacific Ocean. Its capital is Saipan.",
-                },
-            },
-            &v2.RerankRequestDocumentsItem{
-                RerankDocument: map[string]string{
-                    "text": "Capitalization or capitalisation in English grammar is the use of a capital letter at the start of a word. English usage varies from capitalization in other languages.",
-                },
-            },
-            &v2.RerankRequestDocumentsItem{
-                RerankDocument: map[string]string{
-                    "text": "Washington, D.C. (also known as simply Washington or D.C., and officially as the District of Columbia) is the capital of the United States. It is a federal district.",
-                },
-            },
-            &v2.RerankRequestDocumentsItem{
-                RerankDocument: map[string]string{
-                    "text": "Capital punishment has existed in the United States since beforethe United States was a country. As of 2017, capital punishment is legal in 30 of the 50 states.",
-                },
+    Model: v2.String(
+        "rerank-v4.0-pro",
+    ),
+    Query: "What is the capital of the United States?",
+    Documents: []*v2.RerankRequestDocumentsItem{
+        &v2.RerankRequestDocumentsItem{
+            RerankDocument: map[string]string{
+                "text": "Carson City is the capital city of the American state of Nevada.",
             },
         },
-        Query: "What is the capital of the United States?",
-        TopN: v2.Int(
-            3,
-        ),
-        Model: v2.String(
-            "rerank-v4.0-pro",
-        ),
-    }
-client.Rerank(
-        context.TODO(),
-        request,
-    )
+        &v2.RerankRequestDocumentsItem{
+            RerankDocument: map[string]string{
+                "text": "The Commonwealth of the Northern Mariana Islands is a group of islands in the Pacific Ocean. Its capital is Saipan.",
+            },
+        },
+        &v2.RerankRequestDocumentsItem{
+            RerankDocument: map[string]string{
+                "text": "Capitalization or capitalisation in English grammar is the use of a capital letter at the start of a word. English usage varies from capitalization in other languages.",
+            },
+        },
+        &v2.RerankRequestDocumentsItem{
+            RerankDocument: map[string]string{
+                "text": "Washington, D.C. (also known as simply Washington or D.C., and officially as the District of Columbia) is the capital of the United States. It is a federal district.",
+            },
+        },
+        &v2.RerankRequestDocumentsItem{
+            RerankDocument: map[string]string{
+                "text": "Capital punishment has existed in the United States since beforethe United States was a country. As of 2017, capital punishment is legal in 30 of the 50 states.",
+            },
+        },
+    },
+    TopN: v2.Int(
+        3,
+    ),
 }
+_, err := client.Rerank(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -1640,7 +1634,7 @@ client.Rerank(
 <dl>
 <dd>
 
-**model:** `*string` — The identifier of the model to use, eg `rerank-v3.5`.
+**model:** `*string` — The identifier of one of the available [Rerank models](https://docs.cohere.com/docs/rerank).
     
 </dd>
 </dl>
@@ -1739,101 +1733,100 @@ Note: [Fine-tuned models](https://docs.cohere.com/docs/classify-fine-tuning) tra
 
 ```go
 request := &v2.ClassifyRequest{
-        Examples: []*v2.ClassifyExample{
-            &v2.ClassifyExample{
-                Text: v2.String(
-                    "Dermatologists don't like her!",
-                ),
-                Label: v2.String(
-                    "Spam",
-                ),
-            },
-            &v2.ClassifyExample{
-                Text: v2.String(
-                    "'Hello, open to this?'",
-                ),
-                Label: v2.String(
-                    "Spam",
-                ),
-            },
-            &v2.ClassifyExample{
-                Text: v2.String(
-                    "I need help please wire me $1000 right now",
-                ),
-                Label: v2.String(
-                    "Spam",
-                ),
-            },
-            &v2.ClassifyExample{
-                Text: v2.String(
-                    "Nice to know you ;)",
-                ),
-                Label: v2.String(
-                    "Spam",
-                ),
-            },
-            &v2.ClassifyExample{
-                Text: v2.String(
-                    "Please help me?",
-                ),
-                Label: v2.String(
-                    "Spam",
-                ),
-            },
-            &v2.ClassifyExample{
-                Text: v2.String(
-                    "Your parcel will be delivered today",
-                ),
-                Label: v2.String(
-                    "Not spam",
-                ),
-            },
-            &v2.ClassifyExample{
-                Text: v2.String(
-                    "Review changes to our Terms and Conditions",
-                ),
-                Label: v2.String(
-                    "Not spam",
-                ),
-            },
-            &v2.ClassifyExample{
-                Text: v2.String(
-                    "Weekly sync notes",
-                ),
-                Label: v2.String(
-                    "Not spam",
-                ),
-            },
-            &v2.ClassifyExample{
-                Text: v2.String(
-                    "'Re: Follow up from today's meeting'",
-                ),
-                Label: v2.String(
-                    "Not spam",
-                ),
-            },
-            &v2.ClassifyExample{
-                Text: v2.String(
-                    "Pre-read for tomorrow",
-                ),
-                Label: v2.String(
-                    "Not spam",
-                ),
-            },
+    Inputs: []string{
+        "Confirm your email address",
+        "hey i need u to send some $",
+    },
+    Examples: []*v2.ClassifyExample{
+        &v2.ClassifyExample{
+            Text: v2.String(
+                "Dermatologists don't like her!",
+            ),
+            Label: v2.String(
+                "Spam",
+            ),
         },
-        Inputs: []string{
-            "Confirm your email address",
-            "hey i need u to send some $",
+        &v2.ClassifyExample{
+            Text: v2.String(
+                "'Hello, open to this?'",
+            ),
+            Label: v2.String(
+                "Spam",
+            ),
         },
-        Model: v2.String(
-            "YOUR-FINE-TUNED-MODEL-ID",
-        ),
-    }
-client.Classify(
-        context.TODO(),
-        request,
-    )
+        &v2.ClassifyExample{
+            Text: v2.String(
+                "I need help please wire me $1000 right now",
+            ),
+            Label: v2.String(
+                "Spam",
+            ),
+        },
+        &v2.ClassifyExample{
+            Text: v2.String(
+                "Nice to know you ;)",
+            ),
+            Label: v2.String(
+                "Spam",
+            ),
+        },
+        &v2.ClassifyExample{
+            Text: v2.String(
+                "Please help me?",
+            ),
+            Label: v2.String(
+                "Spam",
+            ),
+        },
+        &v2.ClassifyExample{
+            Text: v2.String(
+                "Your parcel will be delivered today",
+            ),
+            Label: v2.String(
+                "Not spam",
+            ),
+        },
+        &v2.ClassifyExample{
+            Text: v2.String(
+                "Review changes to our Terms and Conditions",
+            ),
+            Label: v2.String(
+                "Not spam",
+            ),
+        },
+        &v2.ClassifyExample{
+            Text: v2.String(
+                "Weekly sync notes",
+            ),
+            Label: v2.String(
+                "Not spam",
+            ),
+        },
+        &v2.ClassifyExample{
+            Text: v2.String(
+                "'Re: Follow up from today's meeting'",
+            ),
+            Label: v2.String(
+                "Not spam",
+            ),
+        },
+        &v2.ClassifyExample{
+            Text: v2.String(
+                "Pre-read for tomorrow",
+            ),
+            Label: v2.String(
+                "Not spam",
+            ),
+        },
+    },
+    Model: v2.String(
+        "YOUR-FINE-TUNED-MODEL-ID",
+    ),
 }
+_, err := client.Classify(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -1934,15 +1927,14 @@ Generates a summary in English for a given text.
 
 ```go
 request := &v2.SummarizeRequest{
-        Text: `Ice cream is a sweetened frozen food typically eaten as a snack or dessert. It may be made from milk or cream and is flavoured with a sweetener, either sugar or an alternative, and a spice, such as cocoa or vanilla, or with fruit such as strawberries or peaches. It can also be made by whisking a flavored cream base and liquid nitrogen together. Food coloring is sometimes added, in addition to stabilizers. The mixture is cooled below the freezing point of water and stirred to incorporate air spaces and to prevent detectable ice crystals from forming. The result is a smooth, semi-solid foam that is solid at very low temperatures (below 2 °C or 35 °F). It becomes more malleable as its temperature increases.
-        
-        The meaning of the name "ice cream" varies from one country to another. In some countries, such as the United States, "ice cream" applies only to a specific variety, and most governments regulate the commercial use of the various terms according to the relative quantities of the main ingredients, notably the amount of cream. Products that do not meet the criteria to be called ice cream are sometimes labelled "frozen dairy dessert" instead. In other countries, such as Italy and Argentina, one word is used fo all variants. Analogues made from dairy alternatives, such as goat's or sheep's milk, or milk substitutes (e.g., soy, cashew, coconut, almond milk or tofu), are available for those who are lactose intolerant, allergic to dairy protein or vegan.`,
-    }
-client.Summarize(
-        context.TODO(),
-        request,
-    )
+    Text: `Ice cream is a sweetened frozen food typically eaten as a snack or dessert. It may be made from milk or cream and is flavoured with a sweetener, either sugar or an alternative, and a spice, such as cocoa or vanilla, or with fruit such as strawberries or peaches. It can also be made by whisking a flavored cream base and liquid nitrogen together. Food coloring is sometimes added, in addition to stabilizers. The mixture is cooled below the freezing point of water and stirred to incorporate air spaces and to prevent detectable ice crystals from forming. The result is a smooth, semi-solid foam that is solid at very low temperatures (below 2 °C or 35 °F). It becomes more malleable as its temperature increases.
+    
+    The meaning of the name "ice cream" varies from one country to another. In some countries, such as the United States, "ice cream" applies only to a specific variety, and most governments regulate the commercial use of the various terms according to the relative quantities of the main ingredients, notably the amount of cream. Products that do not meet the criteria to be called ice cream are sometimes labelled "frozen dairy dessert" instead. In other countries, such as Italy and Argentina, one word is used fo all variants. Analogues made from dairy alternatives, such as goat's or sheep's milk, or milk substitutes (e.g., soy, cashew, coconut, almond milk or tofu), are available for those who are lactose intolerant, allergic to dairy protein or vegan.`,
 }
+_, err := client.Summarize(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -1981,7 +1973,7 @@ client.Summarize(
 <dl>
 <dd>
 
-**model:** `*string` — The identifier of the model to generate the summary with. Currently available models are `command` (default), `command-nightly` (experimental), `command-light`, and `command-light-nightly` (experimental). Smaller, "light" models are faster, while larger models will perform better.
+**model:** `*string` — The identifier of the model to generate the summary with. See the available [Cohere models](https://docs.cohere.com/docs/models). Smaller, "light" models are faster, while larger models will perform better.
     
 </dd>
 </dl>
@@ -2045,14 +2037,13 @@ This endpoint splits input text into smaller units called tokens using byte-pair
 
 ```go
 request := &v2.TokenizeRequest{
-        Text: "tokenize me! :D",
-        Model: "command",
-    }
-client.Tokenize(
-        context.TODO(),
-        request,
-    )
+    Text: "tokenize me! :D",
+    Model: "command",
 }
+_, err := client.Tokenize(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -2115,21 +2106,20 @@ This endpoint takes tokens using byte-pair encoding and returns their text repre
 
 ```go
 request := &v2.DetokenizeRequest{
-        Tokens: []int{
-            10002,
-            2261,
-            2012,
-            8,
-            2792,
-            43,
-        },
-        Model: "command",
-    }
-client.Detokenize(
-        context.TODO(),
-        request,
-    )
+    Tokens: []int{
+        10002,
+        2261,
+        2012,
+        8,
+        2792,
+        43,
+    },
+    Model: "command",
 }
+_, err := client.Detokenize(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -2191,10 +2181,9 @@ Checks that the api key in the Authorization header is valid and active
 <dd>
 
 ```go
-client.CheckApiKey(
-        context.TODO(),
-    )
-}
+_, err := client.CheckApiKey(
+    context.TODO(),
+)
 ```
 </dd>
 </dl>
@@ -2237,22 +2226,21 @@ Follow the [Migration Guide](https://docs.cohere.com/v2/docs/migrating-v1-to-v2)
 
 ```go
 request := &v2.V2ChatStreamRequest{
-        Model: "command-a-plus-05-2026",
-        Messages: []*v2.ChatMessageV2{
-            &v2.ChatMessageV2{
-                User: &v2.UserMessageV2{
-                    Content: &v2.UserMessageV2Content{
-                        String: "Tell me about LLMs",
-                    },
+    Model: "command-a-plus-05-2026",
+    Messages: []*v2.ChatMessageV2{
+        &v2.ChatMessageV2{
+            User: &v2.UserMessageV2{
+                Content: &v2.UserMessageV2Content{
+                    String: "Tell me about LLMs",
                 },
             },
         },
-    }
-client.V2.ChatStream(
-        context.TODO(),
-        request,
-    )
+    },
 }
+_, err := client.V2.ChatStream(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -2354,7 +2342,7 @@ Safety modes are not yet configurable in combination with `tools` and `documents
 
 **Note**: This parameter is only compatible newer Cohere models, starting with [Command R 08-2024](https://docs.cohere.com/docs/command-r#august-2024-release) and [Command R+ 08-2024](https://docs.cohere.com/docs/command-r-plus#august-2024-release).
 
-**Note**: `command-r7b-12-2024` and newer models only support `"CONTEXTUAL"` and `"STRICT"` modes.
+**Note**: [`command-r7b-12-2024`](https://docs.cohere.com/v2/docs/command-r7b) and newer models only support `"CONTEXTUAL"` and `"STRICT"` modes.
     
 </dd>
 </dl>
@@ -2526,23 +2514,22 @@ Follow the [Migration Guide](https://docs.cohere.com/v2/docs/migrating-v1-to-v2)
 <dd>
 
 ```go
-request := &v2.V2ChatStreamRequest{
-        Model: "command-a-plus-05-2026",
-        Messages: []*v2.ChatMessageV2{
-            &v2.ChatMessageV2{
-                User: &v2.UserMessageV2{
-                    Content: &v2.UserMessageV2Content{
-                        String: "Tell me about LLMs",
-                    },
+request := &v2.V2ChatRequest{
+    Model: "command-a-plus-05-2026",
+    Messages: []*v2.ChatMessageV2{
+        &v2.ChatMessageV2{
+            User: &v2.UserMessageV2{
+                Content: &v2.UserMessageV2Content{
+                    String: "Tell me about LLMs",
                 },
             },
         },
-    }
-client.V2.ChatStream(
-        context.TODO(),
-        request,
-    )
+    },
 }
+_, err := client.V2.Chat(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -2644,7 +2631,7 @@ Safety modes are not yet configurable in combination with `tools` and `documents
 
 **Note**: This parameter is only compatible newer Cohere models, starting with [Command R 08-2024](https://docs.cohere.com/docs/command-r#august-2024-release) and [Command R+ 08-2024](https://docs.cohere.com/docs/command-r-plus#august-2024-release).
 
-**Note**: `command-r7b-12-2024` and newer models only support `"CONTEXTUAL"` and `"STRICT"` modes.
+**Note**: [`command-r7b-12-2024`](https://docs.cohere.com/v2/docs/command-r7b) and newer models only support `"CONTEXTUAL"` and `"STRICT"` modes.
     
 </dd>
 </dl>
@@ -2822,17 +2809,16 @@ exceeded first).
 
 ```go
 request := &v2.ParseRequest{
-        Model: "parse-v5.0",
-        Document: &v2.ParseDocument{
-            ImageUrl: "https://cohere.com/favicon-32x32.png",
-        },
-        OutputFormat: v2.ParseOutputFormatMarkdown.Ptr(),
-    }
-client.V2.Parse(
-        context.TODO(),
-        request,
-    )
+    Model: "parse-v5.0",
+    Document: &v2.ParseDocument{
+        ImageUrl: "https://cohere.com/favicon-32x32.png",
+    },
+    OutputFormat: v2.ParseOutputFormatMarkdown.Ptr(),
 }
+_, err := client.V2.Parse(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -2847,7 +2833,7 @@ client.V2.Parse(
 <dl>
 <dd>
 
-**model:** `string` — The name of a compatible Cohere parse model.
+**model:** `string` — The name of a compatible [Cohere Parse model](https://docs.cohere.com/docs/parse).
     
 </dd>
 </dl>
@@ -2907,21 +2893,20 @@ If you want to learn more how to use the embedding model, have a look at the [Se
 
 ```go
 request := &v2.V2EmbedRequest{
-        Texts: []string{
-            "hello",
-            "goodbye",
-        },
-        Model: "embed-v5.0-fast",
-        InputType: v2.EmbedInputTypeSearchDocument,
-        EmbeddingTypes: []v2.EmbeddingType{
-            v2.EmbeddingTypeFloat,
-        },
-    }
-client.V2.Embed(
-        context.TODO(),
-        request,
-    )
+    Texts: []string{
+        "hello",
+        "goodbye",
+    },
+    Model: "embed-v5.0-fast",
+    InputType: v2.EmbedInputTypeSearchDocument,
+    EmbeddingTypes: []v2.EmbeddingType{
+        v2.EmbeddingTypeFloat,
+    },
 }
+_, err := client.V2.Embed(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -2970,7 +2955,7 @@ For **Embed v4.0 and newer** models, there is no limit on the number of images p
 <dl>
 <dd>
 
-**inputType:** `*v2.EmbedInputType` 
+**inputType:** `v2.EmbedInputType` 
     
 </dd>
 </dl>
@@ -2996,7 +2981,7 @@ For **Embed v4.0 and newer** models, there is no limit on the number of images p
 
 **outputDimension:** `*int` 
 
-The number of dimensions of the output embedding. This is only available for `embed-v4` and newer models.
+The number of dimensions of the output embedding. This is only available for [`embed-v4`](https://docs.cohere.com/docs/cohere-embed) and newer models.
 For supported dimensions, please refer to the [Embed models](https://docs.cohere.com/docs/cohere-embed) page.
     
 </dd>
@@ -3005,7 +2990,7 @@ For supported dimensions, please refer to the [Embed models](https://docs.cohere
 <dl>
 <dd>
 
-**embeddingTypes:** `[]*v2.EmbeddingType` 
+**embeddingTypes:** `[]v2.EmbeddingType` 
 
 Specifies the types of embeddings you want to get back. Can be one or more of the following types.
 
@@ -3076,33 +3061,32 @@ This endpoint takes in a query and a list of texts and produces an ordered array
 
 ```go
 request := &v2.V2RerankRequest{
-        Documents: []string{
-            "Carson City is the capital city of the American state of Nevada.",
-            "The Commonwealth of the Northern Mariana Islands is a group of islands in the Pacific Ocean. Its capital is Saipan.",
-            "Capitalization or capitalisation in English grammar is the use of a capital letter at the start of a word. English usage varies from capitalization in other languages.",
-            "Washington, D.C. (also known as simply Washington or D.C., and officially as the District of Columbia) is the capital of the United States. It is a federal district.",
-            "Capital gains are profits from the sale of an asset such as stocks or real estate. In the United States, long-term capital gains are taxed at lower rates than ordinary income.",
-        },
-        Query: "What is the capital of the United States?",
-        TopN: v2.Int(
+    Model: "rerank-v5.0-pro",
+    Query: "What is the capital of the United States?",
+    Documents: []string{
+        "Carson City is the capital city of the American state of Nevada.",
+        "The Commonwealth of the Northern Mariana Islands is a group of islands in the Pacific Ocean. Its capital is Saipan.",
+        "Capitalization or capitalisation in English grammar is the use of a capital letter at the start of a word. English usage varies from capitalization in other languages.",
+        "Washington, D.C. (also known as simply Washington or D.C., and officially as the District of Columbia) is the capital of the United States. It is a federal district.",
+        "Capital gains are profits from the sale of an asset such as stocks or real estate. In the United States, long-term capital gains are taxed at lower rates than ordinary income.",
+    },
+    TopN: v2.Int(
+        3,
+    ),
+    RelevantSpans: &v2.RerankRelevantSpans{
+        Mode: v2.RerankRelevantSpansModeEnabled,
+        Threshold: v2.Float64(
+            0.1,
+        ),
+        MaxSpans: v2.Int(
             3,
         ),
-        Model: "rerank-v5.0-pro",
-        RelevantSpans: &v2.RerankRelevantSpans{
-            Mode: v2.RerankRelevantSpansModeEnabled,
-            Threshold: v2.Float64(
-                0.1,
-            ),
-            MaxSpans: v2.Int(
-                3,
-            ),
-        },
-    }
-client.V2.Rerank(
-        context.TODO(),
-        request,
-    )
+    },
 }
+_, err := client.V2.Rerank(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -3117,7 +3101,7 @@ client.V2.Rerank(
 <dl>
 <dd>
 
-**model:** `string` — The identifier of the model to use, eg `rerank-v5.0-pro`.
+**model:** `string` — The identifier of one of the available [Rerank models](https://docs.cohere.com/docs/rerank).
     
 </dd>
 </dl>
@@ -3213,21 +3197,20 @@ List the batches for the current user
 
 ```go
 request := &v2.BatchesListBatchesRequest{
-        PageSize: v2.Int(
-            1,
-        ),
-        PageToken: v2.String(
-            "page_token",
-        ),
-        OrderBy: v2.String(
-            "order_by",
-        ),
-    }
-client.Batches.List(
-        context.TODO(),
-        request,
-    )
+    PageSize: v2.Int(
+        1,
+    ),
+    PageToken: v2.String(
+        "page_token",
+    ),
+    OrderBy: v2.String(
+        "order_by",
+    ),
 }
+_, err := client.Batches.List(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -3309,15 +3292,14 @@ Creates and executes a batch from an uploaded dataset of requests
 
 ```go
 request := &v2.Batch{
-        Name: "name",
-        InputDatasetId: "input_dataset_id",
-        Model: "model",
-    }
-client.Batches.Create(
-        context.TODO(),
-        request,
-    )
+    Name: "name",
+    InputDatasetId: "input_dataset_id",
+    Model: "model",
 }
+_, err := client.Batches.Create(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -3371,11 +3353,10 @@ Retrieves a batch
 <dd>
 
 ```go
-client.Batches.Retrieve(
-        context.TODO(),
-        "id",
-    )
-}
+_, err := client.Batches.Retrieve(
+    context.TODO(),
+    "id",
+)
 ```
 </dd>
 </dl>
@@ -3429,11 +3410,10 @@ Cancels an in-progress batch
 <dd>
 
 ```go
-client.Batches.Cancel(
-        context.TODO(),
-        "id",
-    )
-}
+_, err := client.Batches.Cancel(
+    context.TODO(),
+    "id",
+)
 ```
 </dd>
 </dl>
@@ -3488,10 +3468,9 @@ The list embed job endpoint allows users to view all embed jobs history for that
 <dd>
 
 ```go
-client.EmbedJobs.List(
-        context.TODO(),
-    )
-}
+_, err := client.EmbedJobs.List(
+    context.TODO(),
+)
 ```
 </dd>
 </dl>
@@ -3531,15 +3510,14 @@ This API launches an async Embed job for a [Dataset](https://docs.cohere.com/doc
 
 ```go
 request := &v2.CreateEmbedJobRequest{
-        Model: "model",
-        DatasetId: "dataset_id",
-        InputType: v2.EmbedInputTypeSearchDocument,
-    }
-client.EmbedJobs.Create(
-        context.TODO(),
-        request,
-    )
+    Model: "model",
+    DatasetId: "dataset_id",
+    InputType: v2.EmbedInputTypeSearchDocument,
 }
+_, err := client.EmbedJobs.Create(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -3554,16 +3532,7 @@ client.EmbedJobs.Create(
 <dl>
 <dd>
 
-**model:** `string` 
-
-ID of the embedding model.
-
-Available models and corresponding embedding dimensions:
-
-- `embed-english-v3.0` : 1024
-- `embed-multilingual-v3.0` : 1024
-- `embed-english-light-v3.0` : 384
-- `embed-multilingual-light-v3.0` : 384
+**model:** `string` — ID of one of the available [Embedding models](https://docs.cohere.com/docs/cohere-embed).
     
 </dd>
 </dl>
@@ -3579,7 +3548,7 @@ Available models and corresponding embedding dimensions:
 <dl>
 <dd>
 
-**inputType:** `*v2.EmbedInputType` 
+**inputType:** `v2.EmbedInputType` 
     
 </dd>
 </dl>
@@ -3595,7 +3564,7 @@ Available models and corresponding embedding dimensions:
 <dl>
 <dd>
 
-**embeddingTypes:** `[]*v2.EmbeddingType` 
+**embeddingTypes:** `[]v2.EmbeddingType` 
 
 Specifies the types of embeddings you want to get back. Not required and default is None, which returns the Embed Floats response type. Can be one or more of the following types.
 
@@ -3654,11 +3623,10 @@ This API retrieves the details about an embed job started by the same user.
 <dd>
 
 ```go
-client.EmbedJobs.Get(
-        context.TODO(),
-        "id",
-    )
-}
+_, err := client.EmbedJobs.Get(
+    context.TODO(),
+    "id",
+)
 ```
 </dd>
 </dl>
@@ -3712,11 +3680,10 @@ This API allows users to cancel an active embed job. Once invoked, the embedding
 <dd>
 
 ```go
-client.EmbedJobs.Cancel(
-        context.TODO(),
-        "id",
-    )
-}
+err := client.EmbedJobs.Cancel(
+    context.TODO(),
+    "id",
+)
 ```
 </dd>
 </dl>
@@ -3772,32 +3739,31 @@ List datasets that have been created.
 
 ```go
 request := &v2.DatasetsListRequest{
-        DatasetType: v2.String(
-            "datasetType",
+    DatasetType: v2.String(
+        "datasetType",
+    ),
+    Before: v2.Time(
+        v2.MustParseDateTime(
+            "2024-01-15T09:30:00Z",
         ),
-        Before: v2.Time(
-            v2.MustParseDateTime(
-                "2024-01-15T09:30:00Z",
-            ),
+    ),
+    After: v2.Time(
+        v2.MustParseDateTime(
+            "2024-01-15T09:30:00Z",
         ),
-        After: v2.Time(
-            v2.MustParseDateTime(
-                "2024-01-15T09:30:00Z",
-            ),
-        ),
-        Limit: v2.Float64(
-            1.1,
-        ),
-        Offset: v2.Float64(
-            1.1,
-        ),
-        ValidationStatus: v2.DatasetValidationStatusUnknown.Ptr(),
-    }
-client.Datasets.List(
-        context.TODO(),
-        request,
-    )
+    ),
+    Limit: v2.Float64(
+        1.1,
+    ),
+    Offset: v2.Float64(
+        1.1,
+    ),
+    ValidationStatus: v2.DatasetValidationStatusUnknown.Ptr(),
 }
+_, err := client.Datasets.List(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -3892,42 +3858,41 @@ Create a dataset by uploading a file. See ['Dataset Creation'](https://docs.cohe
 
 ```go
 request := &v2.DatasetsCreateRequest{
-        Name: "name",
-        Type: v2.DatasetTypeEmbedInput,
-        KeepOriginalFile: v2.Bool(
-            true,
+    Name: "name",
+    Type: v2.DatasetTypeEmbedInput,
+    KeepOriginalFile: v2.Bool(
+        true,
+    ),
+    SkipMalformedInput: v2.Bool(
+        true,
+    ),
+    KeepFields: []*string{
+        v2.String(
+            "keep_fields",
         ),
-        SkipMalformedInput: v2.Bool(
-            true,
+    },
+    OptionalFields: []*string{
+        v2.String(
+            "optional_fields",
         ),
-        KeepFields: []*string{
-            v2.String(
-                "keep_fields",
-            ),
-        },
-        OptionalFields: []*string{
-            v2.String(
-                "optional_fields",
-            ),
-        },
-        TextSeparator: v2.String(
-            "text_separator",
-        ),
-        CsvDelimiter: v2.String(
-            "csv_delimiter",
-        ),
-        Data: strings.NewReader(
-            "",
-        ),
-        EvalData: strings.NewReader(
-            "",
-        ),
-    }
-client.Datasets.Create(
-        context.TODO(),
-        request,
-    )
+    },
+    TextSeparator: v2.String(
+        "text_separator",
+    ),
+    CsvDelimiter: v2.String(
+        "csv_delimiter",
+    ),
+    Data: strings.NewReader(
+        "",
+    ),
+    EvalData: strings.NewReader(
+        "",
+    ),
 }
+_, err := client.Datasets.Create(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -3950,7 +3915,7 @@ client.Datasets.Create(
 <dl>
 <dd>
 
-**type_:** `*v2.DatasetType` — The dataset type, which is used to validate the data. The only valid type is `embed-input` used in conjunction with the Embed Jobs API.
+**type_:** `v2.DatasetType` — The dataset type, which is used to validate the data. The only valid type is `embed-input` used in conjunction with the Embed Jobs API.
     
 </dd>
 </dl>
@@ -4037,10 +4002,9 @@ View the dataset storage usage for your Organization. Each Organization can have
 <dd>
 
 ```go
-client.Datasets.GetUsage(
-        context.TODO(),
-    )
-}
+_, err := client.Datasets.GetUsage(
+    context.TODO(),
+)
 ```
 </dd>
 </dl>
@@ -4079,11 +4043,10 @@ Retrieve a dataset by ID. See ['Datasets'](https://docs.cohere.com/docs/datasets
 <dd>
 
 ```go
-client.Datasets.Get(
-        context.TODO(),
-        "id",
-    )
-}
+_, err := client.Datasets.Get(
+    context.TODO(),
+    "id",
+)
 ```
 </dd>
 </dl>
@@ -4137,11 +4100,10 @@ Delete a dataset by ID. Datasets are automatically deleted after 30 days, but th
 <dd>
 
 ```go
-client.Datasets.Delete(
-        context.TODO(),
-        "id",
-    )
-}
+_, err := client.Datasets.Delete(
+    context.TODO(),
+    "id",
+)
 ```
 </dd>
 </dl>
@@ -4197,18 +4159,17 @@ Returns a list of connectors ordered by descending creation date (newer first). 
 
 ```go
 request := &v2.ConnectorsListRequest{
-        Limit: v2.Float64(
-            1.1,
-        ),
-        Offset: v2.Float64(
-            1.1,
-        ),
-    }
-client.Connectors.List(
-        context.TODO(),
-        request,
-    )
+    Limit: v2.Float64(
+        1.1,
+    ),
+    Offset: v2.Float64(
+        1.1,
+    ),
 }
+_, err := client.Connectors.List(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -4271,14 +4232,13 @@ Creates a new connector. The connector is tested during registration and will ca
 
 ```go
 request := &v2.CreateConnectorRequest{
-        Name: "name",
-        Url: "url",
-    }
-client.Connectors.Create(
-        context.TODO(),
-        request,
-    )
+    Name: "name",
+    Url: "url",
 }
+_, err := client.Connectors.Create(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -4388,11 +4348,10 @@ Retrieve a connector by ID. See ['Connectors'](https://docs.cohere.com/docs/conn
 <dd>
 
 ```go
-client.Connectors.Get(
-        context.TODO(),
-        "id",
-    )
-}
+_, err := client.Connectors.Get(
+    context.TODO(),
+    "id",
+)
 ```
 </dd>
 </dl>
@@ -4446,11 +4405,10 @@ Delete a connector by ID. See ['Connectors'](https://docs.cohere.com/docs/connec
 <dd>
 
 ```go
-client.Connectors.Delete(
-        context.TODO(),
-        "id",
-    )
-}
+_, err := client.Connectors.Delete(
+    context.TODO(),
+    "id",
+)
 ```
 </dd>
 </dl>
@@ -4505,12 +4463,11 @@ Update a connector by ID. Omitted fields will not be updated. See ['Managing you
 
 ```go
 request := &v2.UpdateConnectorRequest{}
-client.Connectors.Update(
-        context.TODO(),
-        "id",
-        request,
-    )
-}
+_, err := client.Connectors.Update(
+    context.TODO(),
+    "id",
+    request,
+)
 ```
 </dd>
 </dl>
@@ -4621,16 +4578,15 @@ Authorize the connector with the given ID for the connector oauth app.  See ['Co
 
 ```go
 request := &v2.ConnectorsOAuthAuthorizeRequest{
-        AfterTokenRedirect: v2.String(
-            "after_token_redirect",
-        ),
-    }
-client.Connectors.OAuthAuthorize(
-        context.TODO(),
-        "id",
-        request,
-    )
+    AfterTokenRedirect: v2.String(
+        "after_token_redirect",
+    ),
 }
+_, err := client.Connectors.OAuthAuthorize(
+    context.TODO(),
+    "id",
+    request,
+)
 ```
 </dd>
 </dl>
@@ -4693,11 +4649,10 @@ Returns the details of a model, provided its name.
 <dd>
 
 ```go
-client.Models.Get(
-        context.TODO(),
-        "command-a-03-2025",
-    )
-}
+_, err := client.Models.Get(
+    context.TODO(),
+    "command-a-03-2025",
+)
 ```
 </dd>
 </dl>
@@ -4752,22 +4707,21 @@ Returns a list of models available for use.
 
 ```go
 request := &v2.ModelsListRequest{
-        PageSize: v2.Float64(
-            1.1,
-        ),
-        PageToken: v2.String(
-            "page_token",
-        ),
-        Endpoint: v2.CompatibleEndpointChat.Ptr(),
-        DefaultOnly: v2.Bool(
-            true,
-        ),
-    }
-client.Models.List(
-        context.TODO(),
-        request,
-    )
+    PageSize: v2.Float64(
+        1.1,
+    ),
+    PageToken: v2.String(
+        "page_token",
+    ),
+    Endpoint: v2.CompatibleEndpointChat.Ptr(),
+    DefaultOnly: v2.Bool(
+        true,
+    ),
 }
+_, err := client.Models.List(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -4850,21 +4804,20 @@ Returns a list of fine-tuned models that the user has access to.
 
 ```go
 request := &v2.FinetuningListFinetunedModelsRequest{
-        PageSize: v2.Int(
-            1,
-        ),
-        PageToken: v2.String(
-            "page_token",
-        ),
-        OrderBy: v2.String(
-            "order_by",
-        ),
-    }
-client.Finetuning.ListFinetunedModels(
-        context.TODO(),
-        request,
-    )
+    PageSize: v2.Int(
+        1,
+    ),
+    PageToken: v2.String(
+        "page_token",
+    ),
+    OrderBy: v2.String(
+        "order_by",
+    ),
 }
+_, err := client.Finetuning.ListFinetunedModels(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -4945,19 +4898,18 @@ Creates a new fine-tuned model. The model will be trained on the dataset specifi
 
 ```go
 request := &finetuning.FinetunedModel{
-        Name: "name",
-        Settings: &finetuning.Settings{
-            BaseModel: &finetuning.BaseModel{
-                BaseType: finetuning.BaseTypeBaseTypeUnspecified,
-            },
-            DatasetId: "dataset_id",
+    Name: "name",
+    Settings: &finetuning.Settings{
+        BaseModel: &finetuning.BaseModel{
+            BaseType: finetuning.BaseTypeBaseTypeUnspecified,
         },
-    }
-client.Finetuning.CreateFinetunedModel(
-        context.TODO(),
-        request,
-    )
+        DatasetId: "dataset_id",
+    },
 }
+_, err := client.Finetuning.CreateFinetunedModel(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -5011,11 +4963,10 @@ Retrieve a fine-tuned model by its ID.
 <dd>
 
 ```go
-client.Finetuning.GetFinetunedModel(
-        context.TODO(),
-        "id",
-    )
-}
+_, err := client.Finetuning.GetFinetunedModel(
+    context.TODO(),
+    "id",
+)
 ```
 </dd>
 </dl>
@@ -5070,11 +5021,10 @@ This operation is irreversible.
 <dd>
 
 ```go
-client.Finetuning.DeleteFinetunedModel(
-        context.TODO(),
-        "id",
-    )
-}
+_, err := client.Finetuning.DeleteFinetunedModel(
+    context.TODO(),
+    "id",
+)
 ```
 </dd>
 </dl>
@@ -5129,20 +5079,19 @@ Updates the fine-tuned model with the given ID. The model will be updated with t
 
 ```go
 request := &v2.FinetuningUpdateFinetunedModelRequest{
-        Name: "name",
-        Settings: &finetuning.Settings{
-            BaseModel: &finetuning.BaseModel{
-                BaseType: finetuning.BaseTypeBaseTypeUnspecified,
-            },
-            DatasetId: "dataset_id",
+    Name: "name",
+    Settings: &finetuning.Settings{
+        BaseModel: &finetuning.BaseModel{
+            BaseType: finetuning.BaseTypeBaseTypeUnspecified,
         },
-    }
-client.Finetuning.UpdateFinetunedModel(
-        context.TODO(),
-        "id",
-        request,
-    )
+        DatasetId: "dataset_id",
+    },
 }
+_, err := client.Finetuning.UpdateFinetunedModel(
+    context.TODO(),
+    "id",
+    request,
+)
 ```
 </dd>
 </dl>
@@ -5215,22 +5164,21 @@ The list can be paginated using `page_size` and `page_token` parameters.
 
 ```go
 request := &v2.FinetuningListEventsRequest{
-        PageSize: v2.Int(
-            1,
-        ),
-        PageToken: v2.String(
-            "page_token",
-        ),
-        OrderBy: v2.String(
-            "order_by",
-        ),
-    }
-client.Finetuning.ListEvents(
-        context.TODO(),
-        "finetuned_model_id",
-        request,
-    )
+    PageSize: v2.Int(
+        1,
+    ),
+    PageToken: v2.String(
+        "page_token",
+    ),
+    OrderBy: v2.String(
+        "order_by",
+    ),
 }
+_, err := client.Finetuning.ListEvents(
+    context.TODO(),
+    "finetuned_model_id",
+    request,
+)
 ```
 </dd>
 </dl>
@@ -5321,19 +5269,18 @@ The list can be paginated using `page_size` and `page_token` parameters.
 
 ```go
 request := &v2.FinetuningListTrainingStepMetricsRequest{
-        PageSize: v2.Int(
-            1,
-        ),
-        PageToken: v2.String(
-            "page_token",
-        ),
-    }
-client.Finetuning.ListTrainingStepMetrics(
-        context.TODO(),
-        "finetuned_model_id",
-        request,
-    )
+    PageSize: v2.Int(
+        1,
+    ),
+    PageToken: v2.String(
+        "page_token",
+    ),
 }
+_, err := client.Finetuning.ListTrainingStepMetrics(
+    context.TODO(),
+    "finetuned_model_id",
+    request,
+)
 ```
 </dd>
 </dl>
@@ -5408,17 +5355,16 @@ Transcribe an audio file.
 
 ```go
 request := &audio.TranscriptionsCreateRequest{
-        File: strings.NewReader(
-            "",
-        ),
-        Model: "model",
-        Language: "language",
-    }
-client.Audio.Transcriptions.Create(
-        context.TODO(),
-        request,
-    )
+    File: strings.NewReader(
+        "",
+    ),
+    Model: "model",
+    Language: "language",
 }
+_, err := client.Audio.Transcriptions.Create(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>

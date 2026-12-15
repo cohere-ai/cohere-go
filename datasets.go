@@ -47,10 +47,12 @@ type DatasetsCreateRequest struct {
 }
 
 func (d *DatasetsCreateRequest) require(field *big.Int) {
-	if d.explicitFields == nil {
-		d.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
 	}
-	d.explicitFields.Or(d.explicitFields, field)
+	next.Or(next, field)
+	d.explicitFields = next
 }
 
 // SetName sets the Name field and marks it as non-optional;
@@ -158,10 +160,12 @@ type DatasetsListRequest struct {
 }
 
 func (d *DatasetsListRequest) require(field *big.Int) {
-	if d.explicitFields == nil {
-		d.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
 	}
-	d.explicitFields.Or(d.explicitFields, field)
+	next.Or(next, field)
+	d.explicitFields = next
 }
 
 // SetDatasetType sets the DatasetType field and marks it as non-optional;
@@ -256,10 +260,12 @@ func (c *ChatDataMetrics) GetExtraProperties() map[string]interface{} {
 }
 
 func (c *ChatDataMetrics) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetNumTrainTurns sets the NumTrainTurns field and marks it as non-optional;
@@ -354,10 +360,12 @@ func (c *ClassifyDataMetrics) GetExtraProperties() map[string]interface{} {
 }
 
 func (c *ClassifyDataMetrics) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetLabelMetrics sets the LabelMetrics field and marks it as non-optional;
@@ -563,10 +571,12 @@ func (d *Dataset) GetExtraProperties() map[string]interface{} {
 }
 
 func (d *Dataset) require(field *big.Int) {
-	if d.explicitFields == nil {
-		d.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
 	}
-	d.explicitFields.Or(d.explicitFields, field)
+	next.Or(next, field)
+	d.explicitFields = next
 }
 
 // SetId sets the Id field and marks it as non-optional;
@@ -821,10 +831,12 @@ func (d *DatasetPart) GetExtraProperties() map[string]interface{} {
 }
 
 func (d *DatasetPart) require(field *big.Int) {
-	if d.explicitFields == nil {
-		d.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
 	}
-	d.explicitFields.Or(d.explicitFields, field)
+	next.Or(next, field)
+	d.explicitFields = next
 }
 
 // SetId sets the Id field and marks it as non-optional;
@@ -1120,10 +1132,12 @@ func (f *FinetuneDatasetMetrics) GetExtraProperties() map[string]interface{} {
 }
 
 func (f *FinetuneDatasetMetrics) require(field *big.Int) {
-	if f.explicitFields == nil {
-		f.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if f.explicitFields != nil {
+		next.Set(f.explicitFields)
 	}
-	f.explicitFields.Or(f.explicitFields, field)
+	next.Or(next, field)
+	f.explicitFields = next
 }
 
 // SetTrainableTokenCount sets the TrainableTokenCount field and marks it as non-optional;
@@ -1281,10 +1295,12 @@ func (l *LabelMetric) GetExtraProperties() map[string]interface{} {
 }
 
 func (l *LabelMetric) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetTotalExamples sets the TotalExamples field and marks it as non-optional;
@@ -1379,10 +1395,12 @@ func (m *Metrics) GetExtraProperties() map[string]interface{} {
 }
 
 func (m *Metrics) require(field *big.Int) {
-	if m.explicitFields == nil {
-		m.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if m.explicitFields != nil {
+		next.Set(m.explicitFields)
 	}
-	m.explicitFields.Or(m.explicitFields, field)
+	next.Or(next, field)
+	m.explicitFields = next
 }
 
 // SetFinetuneDatasetMetrics sets the FinetuneDatasetMetrics field and marks it as non-optional;
@@ -1472,10 +1490,12 @@ func (p *ParseInfo) GetExtraProperties() map[string]interface{} {
 }
 
 func (p *ParseInfo) require(field *big.Int) {
-	if p.explicitFields == nil {
-		p.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if p.explicitFields != nil {
+		next.Set(p.explicitFields)
 	}
-	p.explicitFields.Or(p.explicitFields, field)
+	next.Or(next, field)
+	p.explicitFields = next
 }
 
 // SetSeparator sets the Separator field and marks it as non-optional;
@@ -1614,10 +1634,12 @@ func (r *RerankerDataMetrics) GetExtraProperties() map[string]interface{} {
 }
 
 func (r *RerankerDataMetrics) require(field *big.Int) {
-	if r.explicitFields == nil {
-		r.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if r.explicitFields != nil {
+		next.Set(r.explicitFields)
 	}
-	r.explicitFields.Or(r.explicitFields, field)
+	next.Or(next, field)
+	r.explicitFields = next
 }
 
 // SetNumTrainQueries sets the NumTrainQueries field and marks it as non-optional;
@@ -1734,10 +1756,12 @@ func (d *DatasetsCreateResponse) GetExtraProperties() map[string]interface{} {
 }
 
 func (d *DatasetsCreateResponse) require(field *big.Int) {
-	if d.explicitFields == nil {
-		d.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
 	}
-	d.explicitFields.Or(d.explicitFields, field)
+	next.Or(next, field)
+	d.explicitFields = next
 }
 
 // SetId sets the Id field and marks it as non-optional;
@@ -1818,10 +1842,12 @@ func (d *DatasetsGetResponse) GetExtraProperties() map[string]interface{} {
 }
 
 func (d *DatasetsGetResponse) require(field *big.Int) {
-	if d.explicitFields == nil {
-		d.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
 	}
-	d.explicitFields.Or(d.explicitFields, field)
+	next.Or(next, field)
+	d.explicitFields = next
 }
 
 // SetDataset sets the Dataset field and marks it as non-optional;
@@ -1903,10 +1929,12 @@ func (d *DatasetsGetUsageResponse) GetExtraProperties() map[string]interface{} {
 }
 
 func (d *DatasetsGetUsageResponse) require(field *big.Int) {
-	if d.explicitFields == nil {
-		d.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
 	}
-	d.explicitFields.Or(d.explicitFields, field)
+	next.Or(next, field)
+	d.explicitFields = next
 }
 
 // SetOrganizationUsage sets the OrganizationUsage field and marks it as non-optional;
@@ -1987,10 +2015,12 @@ func (d *DatasetsListResponse) GetExtraProperties() map[string]interface{} {
 }
 
 func (d *DatasetsListResponse) require(field *big.Int) {
-	if d.explicitFields == nil {
-		d.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
 	}
-	d.explicitFields.Or(d.explicitFields, field)
+	next.Or(next, field)
+	d.explicitFields = next
 }
 
 // SetDatasets sets the Datasets field and marks it as non-optional;
