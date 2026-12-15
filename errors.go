@@ -34,14 +34,21 @@ func (b *BadRequestError) Unwrap() error {
 	return b.APIError
 }
 
+func (b *BadRequestError) GetBody() any {
+	if b == nil {
+		return nil
+	}
+	return b.Body
+}
+
 // This error is returned when a request is cancelled by the user.
 type ClientClosedRequestError struct {
 	*core.APIError
-	Body any
+	Body *InternalServerErrorBody
 }
 
 func (c *ClientClosedRequestError) UnmarshalJSON(data []byte) error {
-	var body any
+	var body *InternalServerErrorBody
 	if err := json.Unmarshal(data, &body); err != nil {
 		return err
 	}
@@ -56,6 +63,13 @@ func (c *ClientClosedRequestError) MarshalJSON() ([]byte, error) {
 
 func (c *ClientClosedRequestError) Unwrap() error {
 	return c.APIError
+}
+
+func (c *ClientClosedRequestError) GetBody() *InternalServerErrorBody {
+	if c == nil {
+		return nil
+	}
+	return c.Body
 }
 
 // This error indicates that the operation attempted to be performed is not allowed. This could be because:
@@ -84,15 +98,22 @@ func (f *ForbiddenError) Unwrap() error {
 	return f.APIError
 }
 
+func (f *ForbiddenError) GetBody() any {
+	if f == nil {
+		return nil
+	}
+	return f.Body
+}
+
 // This error is returned when a request to the server times out. This could be due to:
 //   - An internal services taking too long to respond
 type GatewayTimeoutError struct {
 	*core.APIError
-	Body any
+	Body *InvalidTokenErrorBody
 }
 
 func (g *GatewayTimeoutError) UnmarshalJSON(data []byte) error {
-	var body any
+	var body *InvalidTokenErrorBody
 	if err := json.Unmarshal(data, &body); err != nil {
 		return err
 	}
@@ -107,6 +128,13 @@ func (g *GatewayTimeoutError) MarshalJSON() ([]byte, error) {
 
 func (g *GatewayTimeoutError) Unwrap() error {
 	return g.APIError
+}
+
+func (g *GatewayTimeoutError) GetBody() *InvalidTokenErrorBody {
+	if g == nil {
+		return nil
+	}
+	return g.Body
 }
 
 // This error is returned when an uncategorised internal server error occurs.
@@ -133,14 +161,21 @@ func (i *InternalServerError) Unwrap() error {
 	return i.APIError
 }
 
+func (i *InternalServerError) GetBody() any {
+	if i == nil {
+		return nil
+	}
+	return i.Body
+}
+
 // This error is returned when a request or response contains a deny-listed token.
 type InvalidTokenError struct {
 	*core.APIError
-	Body any
+	Body *ForbiddenErrorBody
 }
 
 func (i *InvalidTokenError) UnmarshalJSON(data []byte) error {
-	var body any
+	var body *ForbiddenErrorBody
 	if err := json.Unmarshal(data, &body); err != nil {
 		return err
 	}
@@ -155,6 +190,13 @@ func (i *InvalidTokenError) MarshalJSON() ([]byte, error) {
 
 func (i *InvalidTokenError) Unwrap() error {
 	return i.APIError
+}
+
+func (i *InvalidTokenError) GetBody() *ForbiddenErrorBody {
+	if i == nil {
+		return nil
+	}
+	return i.Body
 }
 
 // This error is returned when a resource is not found. This could be because:
@@ -183,14 +225,21 @@ func (n *NotFoundError) Unwrap() error {
 	return n.APIError
 }
 
+func (n *NotFoundError) GetBody() any {
+	if n == nil {
+		return nil
+	}
+	return n.Body
+}
+
 // This error is returned when the requested feature is not implemented.
 type NotImplementedError struct {
 	*core.APIError
-	Body any
+	Body *NotImplementedErrorBody
 }
 
 func (n *NotImplementedError) UnmarshalJSON(data []byte) error {
-	var body any
+	var body *NotImplementedErrorBody
 	if err := json.Unmarshal(data, &body); err != nil {
 		return err
 	}
@@ -205,6 +254,13 @@ func (n *NotImplementedError) MarshalJSON() ([]byte, error) {
 
 func (n *NotImplementedError) Unwrap() error {
 	return n.APIError
+}
+
+func (n *NotImplementedError) GetBody() *NotImplementedErrorBody {
+	if n == nil {
+		return nil
+	}
+	return n.Body
 }
 
 // This error is returned when the service is unavailable. This could be due to:
@@ -232,14 +288,21 @@ func (s *ServiceUnavailableError) Unwrap() error {
 	return s.APIError
 }
 
+func (s *ServiceUnavailableError) GetBody() any {
+	if s == nil {
+		return nil
+	}
+	return s.Body
+}
+
 // Too many requests
 type TooManyRequestsError struct {
 	*core.APIError
-	Body any
+	Body *GatewayTimeoutErrorBody
 }
 
 func (t *TooManyRequestsError) UnmarshalJSON(data []byte) error {
-	var body any
+	var body *GatewayTimeoutErrorBody
 	if err := json.Unmarshal(data, &body); err != nil {
 		return err
 	}
@@ -254,6 +317,13 @@ func (t *TooManyRequestsError) MarshalJSON() ([]byte, error) {
 
 func (t *TooManyRequestsError) Unwrap() error {
 	return t.APIError
+}
+
+func (t *TooManyRequestsError) GetBody() *GatewayTimeoutErrorBody {
+	if t == nil {
+		return nil
+	}
+	return t.Body
 }
 
 // This error indicates that the operation attempted to be performed is not allowed. This could be because:
@@ -282,17 +352,24 @@ func (u *UnauthorizedError) Unwrap() error {
 	return u.APIError
 }
 
+func (u *UnauthorizedError) GetBody() any {
+	if u == nil {
+		return nil
+	}
+	return u.Body
+}
+
 // This error is returned when the request is not well formed. This could be because:
 //   - JSON is invalid
 //   - The request is missing required fields
 //   - The request contains an invalid combination of fields
 type UnprocessableEntityError struct {
 	*core.APIError
-	Body any
+	Body *UnprocessableEntityErrorBody
 }
 
 func (u *UnprocessableEntityError) UnmarshalJSON(data []byte) error {
-	var body any
+	var body *UnprocessableEntityErrorBody
 	if err := json.Unmarshal(data, &body); err != nil {
 		return err
 	}
@@ -307,4 +384,11 @@ func (u *UnprocessableEntityError) MarshalJSON() ([]byte, error) {
 
 func (u *UnprocessableEntityError) Unwrap() error {
 	return u.APIError
+}
+
+func (u *UnprocessableEntityError) GetBody() *UnprocessableEntityErrorBody {
+	if u == nil {
+		return nil
+	}
+	return u.Body
 }

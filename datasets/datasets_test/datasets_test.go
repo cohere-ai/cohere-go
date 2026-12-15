@@ -22,7 +22,7 @@ func VerifyRequestCount(
 	testId string,
 	method string,
 	urlPath string,
-	queryParams map[string]string,
+	queryParams map[string]any,
 	expected int,
 ) {
 	wiremockURL := os.Getenv("WIREMOCK_URL")
@@ -47,9 +47,23 @@ func VerifyRequestCount(
 			}
 			reqBody.WriteString(`"`)
 			reqBody.WriteString(key)
-			reqBody.WriteString(`":{"equalTo":"`)
-			reqBody.WriteString(value)
-			reqBody.WriteString(`"}`)
+			switch v := value.(type) {
+			case string:
+				reqBody.WriteString(`":{"equalTo":"`)
+				reqBody.WriteString(v)
+				reqBody.WriteString(`"}`)
+			case []string:
+				reqBody.WriteString(`":{"hasExactly":[`)
+				for i, item := range v {
+					if i > 0 {
+						reqBody.WriteString(",")
+					}
+					reqBody.WriteString(`{"equalTo":"`)
+					reqBody.WriteString(item)
+					reqBody.WriteString(`"}`)
+				}
+				reqBody.WriteString(`]}`)
+			}
 			first = false
 		}
 		reqBody.WriteString("}")
@@ -106,7 +120,7 @@ func TestDatasetsListWithWireMock(
 	)
 
 	require.NoError(t, invocationErr, "Client method call should succeed")
-	VerifyRequestCount(t, "TestDatasetsListWithWireMock", "GET", "/v1/datasets", map[string]string{"datasetType": "datasetType", "before": "2024-01-15T09:30:00.000Z", "after": "2024-01-15T09:30:00.000Z", "limit": "1.1", "offset": "1.1", "validationStatus": "unknown"}, 1)
+	VerifyRequestCount(t, "TestDatasetsListWithWireMock", "GET", "/v1/datasets", map[string]interface{}{"datasetType": "datasetType", "before": "2024-01-15T09:30:00.000Z", "after": "2024-01-15T09:30:00.000Z", "limit": "1.1", "offset": "1.1", "validationStatus": "unknown"}, 1)
 }
 
 func TestDatasetsCreateWithWireMock(
@@ -161,7 +175,7 @@ func TestDatasetsCreateWithWireMock(
 	)
 
 	require.NoError(t, invocationErr, "Client method call should succeed")
-	VerifyRequestCount(t, "TestDatasetsCreateWithWireMock", "POST", "/v1/datasets", map[string]string{"name": "name", "type": "embed-input", "keep_original_file": "true", "skip_malformed_input": "true", "keep_fields": "keep_fields", "optional_fields": "optional_fields", "text_separator": "text_separator", "csv_delimiter": "csv_delimiter"}, 1)
+	VerifyRequestCount(t, "TestDatasetsCreateWithWireMock", "POST", "/v1/datasets", map[string]interface{}{"name": "name", "type": "embed-input", "keep_original_file": "true", "skip_malformed_input": "true", "keep_fields": "keep_fields", "optional_fields": "optional_fields", "text_separator": "text_separator", "csv_delimiter": "csv_delimiter"}, 1)
 }
 
 func TestDatasetsGetUsageWithWireMock(

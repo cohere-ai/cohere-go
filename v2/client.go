@@ -31,8 +31,9 @@ func NewClient(options *core.RequestOptions) *Client {
 		baseURL:         options.BaseURL,
 		caller: internal.NewCaller(
 			&internal.CallerParams{
-				Client:      options.HTTPClient,
-				MaxAttempts: options.MaxAttempts,
+				Client:         options.HTTPClient,
+				MaxAttempts:    options.MaxAttempts,
+				DisableRetries: options.DisableRetries,
 			},
 		),
 	}
@@ -41,6 +42,25 @@ func NewClient(options *core.RequestOptions) *Client {
 // Generates a text response to a user message. To learn how to use the Chat API and RAG follow our [Text Generation guides](https://docs.cohere.com/v2/docs/chat-api).
 //
 // Follow the [Migration Guide](https://docs.cohere.com/v2/docs/migrating-v1-to-v2) for instructions on moving from API v1 to API v2.
+//
+// Example:
+//
+//	request := &v2.V2ChatStreamRequest{
+//	    Model: "command-a-plus-05-2026",
+//	    Messages: []*v2.ChatMessageV2{
+//	        &v2.ChatMessageV2{
+//	            User: &v2.UserMessageV2{
+//	                Content: &v2.UserMessageV2Content{
+//	                    String: "Tell me about LLMs",
+//	                },
+//	            },
+//	        },
+//	    },
+//	}
+//	_, err := client.V2.ChatStream(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) ChatStream(
 	ctx context.Context,
 	request *v2.V2ChatStreamRequest,
@@ -67,6 +87,7 @@ func (c *Client) ChatStream(
 			Method:          http.MethodPost,
 			Headers:         headers,
 			MaxAttempts:     options.MaxAttempts,
+			DisableRetries:  options.DisableRetries,
 			BodyProperties:  options.BodyProperties,
 			QueryParameters: options.QueryParameters,
 			Client:          options.HTTPClient,
@@ -83,6 +104,25 @@ func (c *Client) ChatStream(
 // Generates a text response to a user message and streams it down, token by token. To learn how to use the Chat API with streaming follow our [Text Generation guides](https://docs.cohere.com/v2/docs/chat-api).
 //
 // Follow the [Migration Guide](https://docs.cohere.com/v2/docs/migrating-v1-to-v2) for instructions on moving from API v1 to API v2.
+//
+// Example:
+//
+//	request := &v2.V2ChatRequest{
+//	    Model: "command-a-plus-05-2026",
+//	    Messages: []*v2.ChatMessageV2{
+//	        &v2.ChatMessageV2{
+//	            User: &v2.UserMessageV2{
+//	                Content: &v2.UserMessageV2Content{
+//	                    String: "Tell me about LLMs",
+//	                },
+//	            },
+//	        },
+//	    },
+//	}
+//	_, err := client.V2.Chat(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) Chat(
 	ctx context.Context,
 	request *v2.V2ChatRequest,
@@ -107,6 +147,20 @@ func (c *Client) Chat(
 //
 // Image limits: 20 MB file size; 50 megapixels or 200 MB decoded (whichever is
 // exceeded first).
+//
+// Example:
+//
+//	request := &v2.ParseRequest{
+//	    Model: "parse-v5.0",
+//	    Document: &v2.ParseDocument{
+//	        ImageUrl: "https://cohere.com/favicon-32x32.png",
+//	    },
+//	    OutputFormat: v2.ParseOutputFormatMarkdown.Ptr(),
+//	}
+//	_, err := client.V2.Parse(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) Parse(
 	ctx context.Context,
 	request *v2.ParseRequest,
@@ -128,6 +182,24 @@ func (c *Client) Parse(
 // Embeddings can be used to create text classifiers as well as empower semantic search. To learn more about embeddings, see the embedding page.
 //
 // If you want to learn more how to use the embedding model, have a look at the [Semantic Search Guide](https://docs.cohere.com/docs/semantic-search).
+//
+// Example:
+//
+//	request := &v2.V2EmbedRequest{
+//	    Texts: []string{
+//	        "hello",
+//	        "goodbye",
+//	    },
+//	    Model: "embed-v5.0-fast",
+//	    InputType: v2.EmbedInputTypeSearchDocument,
+//	    EmbeddingTypes: []v2.EmbeddingType{
+//	        v2.EmbeddingTypeFloat,
+//	    },
+//	}
+//	_, err := client.V2.Embed(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) Embed(
 	ctx context.Context,
 	request *v2.V2EmbedRequest,
@@ -145,6 +217,36 @@ func (c *Client) Embed(
 }
 
 // This endpoint takes in a query and a list of texts and produces an ordered array with each text assigned a relevance score.
+//
+// Example:
+//
+//	request := &v2.V2RerankRequest{
+//	    Model: "rerank-v5.0-pro",
+//	    Query: "What is the capital of the United States?",
+//	    Documents: []string{
+//	        "Carson City is the capital city of the American state of Nevada.",
+//	        "The Commonwealth of the Northern Mariana Islands is a group of islands in the Pacific Ocean. Its capital is Saipan.",
+//	        "Capitalization or capitalisation in English grammar is the use of a capital letter at the start of a word. English usage varies from capitalization in other languages.",
+//	        "Washington, D.C. (also known as simply Washington or D.C., and officially as the District of Columbia) is the capital of the United States. It is a federal district.",
+//	        "Capital gains are profits from the sale of an asset such as stocks or real estate. In the United States, long-term capital gains are taxed at lower rates than ordinary income.",
+//	    },
+//	    TopN: v2.Int(
+//	        3,
+//	    ),
+//	    RelevantSpans: &v2.RerankRelevantSpans{
+//	        Mode: v2.RerankRelevantSpansModeEnabled,
+//	        Threshold: v2.Float64(
+//	            0.1,
+//	        ),
+//	        MaxSpans: v2.Int(
+//	            3,
+//	        ),
+//	    },
+//	}
+//	_, err := client.V2.Rerank(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) Rerank(
 	ctx context.Context,
 	request *v2.V2RerankRequest,

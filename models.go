@@ -32,10 +32,12 @@ type ModelsListRequest struct {
 }
 
 func (m *ModelsListRequest) require(field *big.Int) {
-	if m.explicitFields == nil {
-		m.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if m.explicitFields != nil {
+		next.Set(m.explicitFields)
 	}
-	m.explicitFields.Or(m.explicitFields, field)
+	next.Or(next, field)
+	m.explicitFields = next
 }
 
 // SetPageSize sets the PageSize field and marks it as non-optional;
@@ -104,7 +106,6 @@ func (c CompatibleEndpoint) Ptr() *CompatibleEndpoint {
 	return &c
 }
 
-// Contains information about the model and which API endpoints it can be used with.
 var (
 	getModelResponseFieldName             = big.NewInt(1 << 0)
 	getModelResponseFieldIsDeprecated     = big.NewInt(1 << 1)
@@ -117,6 +118,7 @@ var (
 	getModelResponseFieldSamplingDefaults = big.NewInt(1 << 8)
 )
 
+// Contains information about the model and which API endpoints it can be used with.
 type GetModelResponse struct {
 	// Specify this name in the `model` parameter of API requests to use your chosen model.
 	Name *string `json:"name,omitempty" url:"name,omitempty"`
@@ -215,10 +217,12 @@ func (g *GetModelResponse) GetExtraProperties() map[string]interface{} {
 }
 
 func (g *GetModelResponse) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetName sets the Name field and marks it as non-optional;
@@ -326,7 +330,6 @@ func (g *GetModelResponse) String() string {
 	return fmt.Sprintf("%#v", g)
 }
 
-// Default sampling parameters for this model when omitted from API requests.
 var (
 	getModelResponseSamplingDefaultsFieldTemperature      = big.NewInt(1 << 0)
 	getModelResponseSamplingDefaultsFieldK                = big.NewInt(1 << 1)
@@ -336,6 +339,7 @@ var (
 	getModelResponseSamplingDefaultsFieldMaxTokensPerDoc  = big.NewInt(1 << 5)
 )
 
+// Default sampling parameters for this model when omitted from API requests.
 type GetModelResponseSamplingDefaults struct {
 	Temperature      *float64 `json:"temperature,omitempty" url:"temperature,omitempty"`
 	K                *int     `json:"k,omitempty" url:"k,omitempty"`
@@ -401,10 +405,12 @@ func (g *GetModelResponseSamplingDefaults) GetExtraProperties() map[string]inter
 }
 
 func (g *GetModelResponseSamplingDefaults) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetTemperature sets the Temperature field and marks it as non-optional;
@@ -530,10 +536,12 @@ func (l *ListModelsResponse) GetExtraProperties() map[string]interface{} {
 }
 
 func (l *ListModelsResponse) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetModels sets the Models field and marks it as non-optional;

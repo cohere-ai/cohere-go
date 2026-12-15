@@ -517,6 +517,20 @@
           "skip_malformed_input": {
             "equalTo": "true"
           },
+          "keep_fields": {
+            "hasExactly": [
+              {
+                "equalTo": "keep_fields"
+              }
+            ]
+          },
+          "optional_fields": {
+            "hasExactly": [
+              {
+                "equalTo": "optional_fields"
+              }
+            ]
+          },
           "text_separator": {
             "equalTo": "text_separator"
           },
@@ -1237,7 +1251,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"text\": \"text\"\n}",
+        "body": "{\n  \"text\": \"text\",\n  \"duration\": 1.1,\n  \"language\": \"language\",\n  \"segments\": [\n    {\n      \"key\": \"value\"\n    }\n  ],\n  \"words\": [\n    {\n      \"word\": \"word\",\n      \"start\": 1.1,\n      \"end\": 1.1\n    }\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }

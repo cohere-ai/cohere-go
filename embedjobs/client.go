@@ -30,14 +30,21 @@ func NewClient(options *core.RequestOptions) *Client {
 		baseURL:         options.BaseURL,
 		caller: internal.NewCaller(
 			&internal.CallerParams{
-				Client:      options.HTTPClient,
-				MaxAttempts: options.MaxAttempts,
+				Client:         options.HTTPClient,
+				MaxAttempts:    options.MaxAttempts,
+				DisableRetries: options.DisableRetries,
 			},
 		),
 	}
 }
 
 // The list embed job endpoint allows users to view all embed jobs history for that specific user.
+//
+// Example:
+//
+//	_, err := client.EmbedJobs.List(
+//	    context.TODO(),
+//	)
 func (c *Client) List(
 	ctx context.Context,
 	opts ...option.RequestOption,
@@ -53,6 +60,18 @@ func (c *Client) List(
 }
 
 // This API launches an async Embed job for a [Dataset](https://docs.cohere.com/docs/datasets) of type `embed-input`. The result of a completed embed job is new Dataset of type `embed-output`, which contains the original text entries and the corresponding embeddings.
+//
+// Example:
+//
+//	request := &v2.CreateEmbedJobRequest{
+//	    Model: "model",
+//	    DatasetId: "dataset_id",
+//	    InputType: v2.EmbedInputTypeSearchDocument,
+//	}
+//	_, err := client.EmbedJobs.Create(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) Create(
 	ctx context.Context,
 	request *v2.CreateEmbedJobRequest,
@@ -70,6 +89,13 @@ func (c *Client) Create(
 }
 
 // This API retrieves the details about an embed job started by the same user.
+//
+// Example:
+//
+//	_, err := client.EmbedJobs.Get(
+//	    context.TODO(),
+//	    "id",
+//	)
 func (c *Client) Get(
 	ctx context.Context,
 	// The ID of the embed job to retrieve.
@@ -88,6 +114,13 @@ func (c *Client) Get(
 }
 
 // This API allows users to cancel an active embed job. Once invoked, the embedding process will be terminated, and users will be charged for the embeddings processed up to the cancellation point. It's important to note that partial results will not be available to users after cancellation.
+//
+// Example:
+//
+//	err := client.EmbedJobs.Cancel(
+//	    context.TODO(),
+//	    "id",
+//	)
 func (c *Client) Cancel(
 	ctx context.Context,
 	// The ID of the embed job to cancel.

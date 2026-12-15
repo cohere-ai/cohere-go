@@ -44,10 +44,12 @@ type CreateConnectorRequest struct {
 }
 
 func (c *CreateConnectorRequest) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetName sets the Name field and marks it as non-optional;
@@ -143,10 +145,12 @@ type ConnectorsListRequest struct {
 }
 
 func (c *ConnectorsListRequest) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetLimit sets the Limit field and marks it as non-optional;
@@ -176,10 +180,12 @@ type ConnectorsOAuthAuthorizeRequest struct {
 }
 
 func (c *ConnectorsOAuthAuthorizeRequest) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetAfterTokenRedirect sets the AfterTokenRedirect field and marks it as non-optional;
@@ -215,8 +221,6 @@ func (a AuthTokenType) Ptr() *AuthTokenType {
 	return &a
 }
 
-// A connector allows you to integrate data sources with the '/chat' endpoint to create grounded generations with citations to the data source.
-// documents to help answer users.
 var (
 	connectorFieldId                = big.NewInt(1 << 0)
 	connectorFieldOrganizationId    = big.NewInt(1 << 1)
@@ -233,6 +237,8 @@ var (
 	connectorFieldContinueOnFailure = big.NewInt(1 << 12)
 )
 
+// A connector allows you to integrate data sources with the '/chat' endpoint to create grounded generations with citations to the data source.
+// documents to help answer users.
 type Connector struct {
 	// The unique identifier of the connector (used in both `/connectors` & `/chat` endpoints).
 	// This is automatically created from the name of the connector upon registration.
@@ -369,10 +375,12 @@ func (c *Connector) GetExtraProperties() map[string]interface{} {
 }
 
 func (c *Connector) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetId sets the Id field and marks it as non-optional;
@@ -613,10 +621,12 @@ func (c *ConnectorOAuth) GetExtraProperties() map[string]interface{} {
 }
 
 func (c *ConnectorOAuth) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetClientId sets the ClientId field and marks it as non-optional;
@@ -766,10 +776,12 @@ func (c *CreateConnectorOAuth) GetExtraProperties() map[string]interface{} {
 }
 
 func (c *CreateConnectorOAuth) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetClientId sets the ClientId field and marks it as non-optional;
@@ -878,10 +890,12 @@ func (c *CreateConnectorResponse) GetExtraProperties() map[string]interface{} {
 }
 
 func (c *CreateConnectorResponse) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetConnector sets the Connector field and marks it as non-optional;
@@ -972,10 +986,12 @@ func (c *CreateConnectorServiceAuth) GetExtraProperties() map[string]interface{}
 }
 
 func (c *CreateConnectorServiceAuth) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetType sets the Type field and marks it as non-optional;
@@ -1065,10 +1081,12 @@ func (g *GetConnectorResponse) GetExtraProperties() map[string]interface{} {
 }
 
 func (g *GetConnectorResponse) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetConnector sets the Connector field and marks it as non-optional;
@@ -1159,10 +1177,12 @@ func (l *ListConnectorsResponse) GetExtraProperties() map[string]interface{} {
 }
 
 func (l *ListConnectorsResponse) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetConnectors sets the Connectors field and marks it as non-optional;
@@ -1251,10 +1271,12 @@ func (o *OAuthAuthorizeResponse) GetExtraProperties() map[string]interface{} {
 }
 
 func (o *OAuthAuthorizeResponse) require(field *big.Int) {
-	if o.explicitFields == nil {
-		o.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if o.explicitFields != nil {
+		next.Set(o.explicitFields)
 	}
-	o.explicitFields.Or(o.explicitFields, field)
+	next.Or(next, field)
+	o.explicitFields = next
 }
 
 // SetRedirectUrl sets the RedirectUrl field and marks it as non-optional;
@@ -1335,10 +1357,12 @@ func (u *UpdateConnectorResponse) GetExtraProperties() map[string]interface{} {
 }
 
 func (u *UpdateConnectorResponse) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetConnector sets the Connector field and marks it as non-optional;
@@ -1419,10 +1443,12 @@ type UpdateConnectorRequest struct {
 }
 
 func (u *UpdateConnectorRequest) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetName sets the Name field and marks it as non-optional;

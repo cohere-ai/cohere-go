@@ -9,9 +9,204 @@ import (
 	testing "testing"
 )
 
-func TestSettersAudioTranscriptionsCreateResponse(t *testing.T) {
+func TestSettersAudioTranscriptionWord(t *testing.T) {
+	t.Run("SetWord", func(t *testing.T) {
+		obj := &AudioTranscriptionWord{}
+		var fernTestValueWord string
+		obj.SetWord(fernTestValueWord)
+		assert.Equal(t, fernTestValueWord, obj.Word)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetStart", func(t *testing.T) {
+		obj := &AudioTranscriptionWord{}
+		var fernTestValueStart float64
+		obj.SetStart(fernTestValueStart)
+		assert.Equal(t, fernTestValueStart, obj.Start)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetEnd", func(t *testing.T) {
+		obj := &AudioTranscriptionWord{}
+		var fernTestValueEnd float64
+		obj.SetEnd(fernTestValueEnd)
+		assert.Equal(t, fernTestValueEnd, obj.End)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersAudioTranscriptionWord(t *testing.T) {
+	t.Run("GetWord", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AudioTranscriptionWord{}
+		var expected string
+		obj.Word = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetWord(), "getter should return the property value")
+	})
+
+	t.Run("GetWord_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AudioTranscriptionWord
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetWord() // Should return zero value
+	})
+
+	t.Run("GetStart", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AudioTranscriptionWord{}
+		var expected float64
+		obj.Start = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetStart(), "getter should return the property value")
+	})
+
+	t.Run("GetStart_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AudioTranscriptionWord
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetStart() // Should return zero value
+	})
+
+	t.Run("GetEnd", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AudioTranscriptionWord{}
+		var expected float64
+		obj.End = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetEnd(), "getter should return the property value")
+	})
+
+	t.Run("GetEnd_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AudioTranscriptionWord
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetEnd() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitAudioTranscriptionWord(t *testing.T) {
+	t.Run("SetWord_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AudioTranscriptionWord{}
+		var fernTestValueWord string
+
+		// Act
+		obj.SetWord(fernTestValueWord)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetStart_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AudioTranscriptionWord{}
+		var fernTestValueStart float64
+
+		// Act
+		obj.SetStart(fernTestValueStart)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetEnd_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AudioTranscriptionWord{}
+		var fernTestValueEnd float64
+
+		// Act
+		obj.SetEnd(fernTestValueEnd)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestSettersAudioTranscriptionsCreateJsonResponse(t *testing.T) {
 	t.Run("SetText", func(t *testing.T) {
-		obj := &AudioTranscriptionsCreateResponse{}
+		obj := &AudioTranscriptionsCreateJsonResponse{}
 		var fernTestValueText string
 		obj.SetText(fernTestValueText)
 		assert.Equal(t, fernTestValueText, obj.Text)
@@ -20,11 +215,11 @@ func TestSettersAudioTranscriptionsCreateResponse(t *testing.T) {
 
 }
 
-func TestGettersAudioTranscriptionsCreateResponse(t *testing.T) {
+func TestGettersAudioTranscriptionsCreateJsonResponse(t *testing.T) {
 	t.Run("GetText", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &AudioTranscriptionsCreateResponse{}
+		obj := &AudioTranscriptionsCreateJsonResponse{}
 		var expected string
 		obj.Text = expected
 
@@ -34,7 +229,7 @@ func TestGettersAudioTranscriptionsCreateResponse(t *testing.T) {
 
 	t.Run("GetText_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *AudioTranscriptionsCreateResponse
+		var obj *AudioTranscriptionsCreateJsonResponse
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -46,11 +241,11 @@ func TestGettersAudioTranscriptionsCreateResponse(t *testing.T) {
 
 }
 
-func TestSettersMarkExplicitAudioTranscriptionsCreateResponse(t *testing.T) {
+func TestSettersMarkExplicitAudioTranscriptionsCreateJsonResponse(t *testing.T) {
 	t.Run("SetText_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &AudioTranscriptionsCreateResponse{}
+		obj := &AudioTranscriptionsCreateJsonResponse{}
 		var fernTestValueText string
 
 		// Act
@@ -80,11 +275,419 @@ func TestSettersMarkExplicitAudioTranscriptionsCreateResponse(t *testing.T) {
 
 }
 
-func TestJSONMarshalingAudioTranscriptionsCreateResponse(t *testing.T) {
-	t.Run("MarshalUnmarshal", func(t *testing.T) {
+func TestGettersAudioTranscriptionsCreateResponse(t *testing.T) {
+	t.Run("GetAudioTranscriptionsCreateVerboseResponse", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &AudioTranscriptionsCreateResponse{}
+		var expected *AudioTranscriptionsCreateVerboseResponse
+		obj.AudioTranscriptionsCreateVerboseResponse = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAudioTranscriptionsCreateVerboseResponse(), "getter should return the property value")
+	})
+
+	t.Run("GetAudioTranscriptionsCreateVerboseResponse_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AudioTranscriptionsCreateResponse{}
+		obj.AudioTranscriptionsCreateVerboseResponse = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAudioTranscriptionsCreateVerboseResponse(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetAudioTranscriptionsCreateVerboseResponse_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AudioTranscriptionsCreateResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAudioTranscriptionsCreateVerboseResponse() // Should return zero value
+	})
+
+	t.Run("GetAudioTranscriptionsCreateJsonResponse", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AudioTranscriptionsCreateResponse{}
+		var expected *AudioTranscriptionsCreateJsonResponse
+		obj.AudioTranscriptionsCreateJsonResponse = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAudioTranscriptionsCreateJsonResponse(), "getter should return the property value")
+	})
+
+	t.Run("GetAudioTranscriptionsCreateJsonResponse_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AudioTranscriptionsCreateResponse{}
+		obj.AudioTranscriptionsCreateJsonResponse = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAudioTranscriptionsCreateJsonResponse(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetAudioTranscriptionsCreateJsonResponse_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AudioTranscriptionsCreateResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAudioTranscriptionsCreateJsonResponse() // Should return zero value
+	})
+
+}
+
+func TestSettersAudioTranscriptionsCreateVerboseResponse(t *testing.T) {
+	t.Run("SetText", func(t *testing.T) {
+		obj := &AudioTranscriptionsCreateVerboseResponse{}
+		var fernTestValueText string
+		obj.SetText(fernTestValueText)
+		assert.Equal(t, fernTestValueText, obj.Text)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetDuration", func(t *testing.T) {
+		obj := &AudioTranscriptionsCreateVerboseResponse{}
+		var fernTestValueDuration float64
+		obj.SetDuration(fernTestValueDuration)
+		assert.Equal(t, fernTestValueDuration, obj.Duration)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetLanguage", func(t *testing.T) {
+		obj := &AudioTranscriptionsCreateVerboseResponse{}
+		var fernTestValueLanguage string
+		obj.SetLanguage(fernTestValueLanguage)
+		assert.Equal(t, fernTestValueLanguage, obj.Language)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetSegments", func(t *testing.T) {
+		obj := &AudioTranscriptionsCreateVerboseResponse{}
+		var fernTestValueSegments []map[string]any
+		obj.SetSegments(fernTestValueSegments)
+		assert.Equal(t, fernTestValueSegments, obj.Segments)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetWords", func(t *testing.T) {
+		obj := &AudioTranscriptionsCreateVerboseResponse{}
+		var fernTestValueWords []*AudioTranscriptionWord
+		obj.SetWords(fernTestValueWords)
+		assert.Equal(t, fernTestValueWords, obj.Words)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersAudioTranscriptionsCreateVerboseResponse(t *testing.T) {
+	t.Run("GetText", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AudioTranscriptionsCreateVerboseResponse{}
+		var expected string
+		obj.Text = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetText(), "getter should return the property value")
+	})
+
+	t.Run("GetText_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AudioTranscriptionsCreateVerboseResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetText() // Should return zero value
+	})
+
+	t.Run("GetDuration", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AudioTranscriptionsCreateVerboseResponse{}
+		var expected float64
+		obj.Duration = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetDuration(), "getter should return the property value")
+	})
+
+	t.Run("GetDuration_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AudioTranscriptionsCreateVerboseResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetDuration() // Should return zero value
+	})
+
+	t.Run("GetLanguage", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AudioTranscriptionsCreateVerboseResponse{}
+		var expected string
+		obj.Language = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetLanguage(), "getter should return the property value")
+	})
+
+	t.Run("GetLanguage_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AudioTranscriptionsCreateVerboseResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetLanguage() // Should return zero value
+	})
+
+	t.Run("GetSegments", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AudioTranscriptionsCreateVerboseResponse{}
+		var expected []map[string]any
+		obj.Segments = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSegments(), "getter should return the property value")
+	})
+
+	t.Run("GetSegments_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AudioTranscriptionsCreateVerboseResponse{}
+		obj.Segments = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSegments(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSegments_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AudioTranscriptionsCreateVerboseResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSegments() // Should return zero value
+	})
+
+	t.Run("GetWords", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AudioTranscriptionsCreateVerboseResponse{}
+		var expected []*AudioTranscriptionWord
+		obj.Words = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetWords(), "getter should return the property value")
+	})
+
+	t.Run("GetWords_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AudioTranscriptionsCreateVerboseResponse{}
+		obj.Words = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetWords(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetWords_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AudioTranscriptionsCreateVerboseResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetWords() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitAudioTranscriptionsCreateVerboseResponse(t *testing.T) {
+	t.Run("SetText_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AudioTranscriptionsCreateVerboseResponse{}
+		var fernTestValueText string
+
+		// Act
+		obj.SetText(fernTestValueText)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetDuration_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AudioTranscriptionsCreateVerboseResponse{}
+		var fernTestValueDuration float64
+
+		// Act
+		obj.SetDuration(fernTestValueDuration)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetLanguage_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AudioTranscriptionsCreateVerboseResponse{}
+		var fernTestValueLanguage string
+
+		// Act
+		obj.SetLanguage(fernTestValueLanguage)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetSegments_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AudioTranscriptionsCreateVerboseResponse{}
+		var fernTestValueSegments []map[string]any
+
+		// Act
+		obj.SetSegments(fernTestValueSegments)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetWords_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AudioTranscriptionsCreateVerboseResponse{}
+		var fernTestValueWords []*AudioTranscriptionWord
+
+		// Act
+		obj.SetWords(fernTestValueWords)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestJSONMarshalingAudioTranscriptionWord(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AudioTranscriptionWord{}
 
 		// Act - Marshal to JSON
 		data, err := json.Marshal(obj)
@@ -93,46 +696,202 @@ func TestJSONMarshalingAudioTranscriptionsCreateResponse(t *testing.T) {
 		assert.NotEmpty(t, data, "marshaled data should not be empty")
 
 		// Unmarshal back and verify round-trip
-		var unmarshaled AudioTranscriptionsCreateResponse
+		var unmarshaled AudioTranscriptionWord
 		err = json.Unmarshal(data, &unmarshaled)
 		assert.NoError(t, err, "round-trip unmarshal should succeed")
 	})
 
 	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
 		t.Parallel()
-		var obj AudioTranscriptionsCreateResponse
+		var obj AudioTranscriptionWord
 		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
 		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
 	})
 
 	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
 		t.Parallel()
-		var obj AudioTranscriptionsCreateResponse
+		var obj AudioTranscriptionWord
 		err := json.Unmarshal([]byte(`{}`), &obj)
 		assert.NoError(t, err, "unmarshaling empty object should succeed")
 	})
 }
 
-func TestStringAudioTranscriptionsCreateResponse(t *testing.T) {
+func TestJSONMarshalingAudioTranscriptionsCreateJsonResponse(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AudioTranscriptionsCreateJsonResponse{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled AudioTranscriptionsCreateJsonResponse
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj AudioTranscriptionsCreateJsonResponse
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj AudioTranscriptionsCreateJsonResponse
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
+func TestJSONMarshalingAudioTranscriptionsCreateVerboseResponse(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AudioTranscriptionsCreateVerboseResponse{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled AudioTranscriptionsCreateVerboseResponse
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj AudioTranscriptionsCreateVerboseResponse
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj AudioTranscriptionsCreateVerboseResponse
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
+func TestStringAudioTranscriptionWord(t *testing.T) {
 	t.Run("StringMethod", func(t *testing.T) {
 		t.Parallel()
-		obj := &AudioTranscriptionsCreateResponse{}
+		obj := &AudioTranscriptionWord{}
 		result := obj.String()
 		assert.NotEmpty(t, result, "String() should return a non-empty representation")
 	})
 
 	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *AudioTranscriptionsCreateResponse
+		var obj *AudioTranscriptionWord
 		result := obj.String()
 		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
 	})
 }
 
-func TestExtraPropertiesAudioTranscriptionsCreateResponse(t *testing.T) {
+func TestStringAudioTranscriptionsCreateJsonResponse(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &AudioTranscriptionsCreateJsonResponse{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AudioTranscriptionsCreateJsonResponse
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
+func TestStringAudioTranscriptionsCreateVerboseResponse(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &AudioTranscriptionsCreateVerboseResponse{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AudioTranscriptionsCreateVerboseResponse
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
+func TestEnumAudioTranscriptionsCreateRequestResponseFormat(t *testing.T) {
+	t.Run("NewFromString_json", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioTranscriptionsCreateRequestResponseFormatFromString("json")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioTranscriptionsCreateRequestResponseFormat("json"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_verbose_json", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioTranscriptionsCreateRequestResponseFormatFromString("verbose_json")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioTranscriptionsCreateRequestResponseFormat("verbose_json"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewAudioTranscriptionsCreateRequestResponseFormatFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewAudioTranscriptionsCreateRequestResponseFormatFromString("json")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumAudioTranscriptionsCreateRequestTranscriptMode(t *testing.T) {
+	t.Run("NewFromString_verbatim", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioTranscriptionsCreateRequestTranscriptModeFromString("verbatim")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioTranscriptionsCreateRequestTranscriptMode("verbatim"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_clean", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAudioTranscriptionsCreateRequestTranscriptModeFromString("clean")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AudioTranscriptionsCreateRequestTranscriptMode("clean"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewAudioTranscriptionsCreateRequestTranscriptModeFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewAudioTranscriptionsCreateRequestTranscriptModeFromString("verbatim")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestExtraPropertiesAudioTranscriptionWord(t *testing.T) {
 	t.Run("GetExtraProperties", func(t *testing.T) {
 		t.Parallel()
-		obj := &AudioTranscriptionsCreateResponse{}
+		obj := &AudioTranscriptionWord{}
 		// Should not panic when calling GetExtraProperties()
 		defer func() {
 			if r := recover(); r != nil {
@@ -146,7 +905,53 @@ func TestExtraPropertiesAudioTranscriptionsCreateResponse(t *testing.T) {
 
 	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *AudioTranscriptionsCreateResponse
+		var obj *AudioTranscriptionWord
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesAudioTranscriptionsCreateJsonResponse(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &AudioTranscriptionsCreateJsonResponse{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AudioTranscriptionsCreateJsonResponse
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesAudioTranscriptionsCreateVerboseResponse(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &AudioTranscriptionsCreateVerboseResponse{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AudioTranscriptionsCreateVerboseResponse
 		extraProps := obj.GetExtraProperties()
 		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
 	})

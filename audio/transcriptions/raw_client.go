@@ -25,8 +25,9 @@ func NewRawClient(options *core.RequestOptions) *RawClient {
 		baseURL: options.BaseURL,
 		caller: internal.NewCaller(
 			&internal.CallerParams{
-				Client:      options.HTTPClient,
-				MaxAttempts: options.MaxAttempts,
+				Client:         options.HTTPClient,
+				MaxAttempts:    options.MaxAttempts,
+				DisableRetries: options.DisableRetries,
 			},
 		),
 	}
@@ -60,6 +61,21 @@ func (r *RawClient) Create(
 			return nil, err
 		}
 	}
+	if request.ResponseFormat != nil {
+		if err := writer.WriteField("response_format", string(*request.ResponseFormat)); err != nil {
+			return nil, err
+		}
+	}
+	for _, part := range request.TimestampGranularities {
+		if err := writer.WriteField("timestamp_granularities[]", part); err != nil {
+			return nil, err
+		}
+	}
+	if request.TranscriptMode != nil {
+		if err := writer.WriteField("transcript_mode", string(*request.TranscriptMode)); err != nil {
+			return nil, err
+		}
+	}
 	if err := writer.WriteFile("file", request.File); err != nil {
 		return nil, err
 	}
@@ -76,6 +92,7 @@ func (r *RawClient) Create(
 			Method:          http.MethodPost,
 			Headers:         headers,
 			MaxAttempts:     options.MaxAttempts,
+			DisableRetries:  options.DisableRetries,
 			BodyProperties:  options.BodyProperties,
 			QueryParameters: options.QueryParameters,
 			Client:          options.HTTPClient,

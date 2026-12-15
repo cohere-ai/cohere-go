@@ -34,10 +34,12 @@ type BatchesListBatchesRequest struct {
 }
 
 func (b *BatchesListBatchesRequest) require(field *big.Int) {
-	if b.explicitFields == nil {
-		b.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if b.explicitFields != nil {
+		next.Set(b.explicitFields)
 	}
-	b.explicitFields.Or(b.explicitFields, field)
+	next.Or(next, field)
+	b.explicitFields = next
 }
 
 // SetPageSize sets the PageSize field and marks it as non-optional;
@@ -61,7 +63,6 @@ func (b *BatchesListBatchesRequest) SetOrderBy(orderBy *string) {
 	b.require(batchesListBatchesRequestFieldOrderBy)
 }
 
-// This resource represents a batch job.
 var (
 	batchFieldId                   = big.NewInt(1 << 0)
 	batchFieldName                 = big.NewInt(1 << 1)
@@ -81,6 +82,7 @@ var (
 	batchFieldStatusReason         = big.NewInt(1 << 15)
 )
 
+// This resource represents a batch job.
 type Batch struct {
 	// read-only. Batch ID.
 	Id *string `json:"id,omitempty" url:"id,omitempty"`
@@ -241,10 +243,12 @@ func (b *Batch) GetExtraProperties() map[string]interface{} {
 }
 
 func (b *Batch) require(field *big.Int) {
-	if b.explicitFields == nil {
-		b.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if b.explicitFields != nil {
+		next.Set(b.explicitFields)
 	}
-	b.explicitFields.Or(b.explicitFields, field)
+	next.Or(next, field)
+	b.explicitFields = next
 }
 
 // SetId sets the Id field and marks it as non-optional;
@@ -462,11 +466,11 @@ func (b BatchStatus) Ptr() *BatchStatus {
 // Response to a request to cancel a batch.
 type CancelBatchResponse = map[string]any
 
-// Response to request to create a batch.
 var (
 	createBatchResponseFieldBatch = big.NewInt(1 << 0)
 )
 
+// Response to request to create a batch.
 type CreateBatchResponse struct {
 	// Information about the batch.
 	Batch *Batch `json:"batch" url:"batch"`
@@ -493,10 +497,12 @@ func (c *CreateBatchResponse) GetExtraProperties() map[string]interface{} {
 }
 
 func (c *CreateBatchResponse) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetBatch sets the Batch field and marks it as non-optional;
@@ -548,11 +554,11 @@ func (c *CreateBatchResponse) String() string {
 	return fmt.Sprintf("%#v", c)
 }
 
-// Response to a request to get a batch.
 var (
 	getBatchResponseFieldBatch = big.NewInt(1 << 0)
 )
 
+// Response to a request to get a batch.
 type GetBatchResponse struct {
 	// Information about the batch.
 	Batch *Batch `json:"batch" url:"batch"`
@@ -579,10 +585,12 @@ func (g *GetBatchResponse) GetExtraProperties() map[string]interface{} {
 }
 
 func (g *GetBatchResponse) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetBatch sets the Batch field and marks it as non-optional;
@@ -634,12 +642,12 @@ func (g *GetBatchResponse) String() string {
 	return fmt.Sprintf("%#v", g)
 }
 
-// Response to a request to list batches.
 var (
 	listBatchesResponseFieldBatches       = big.NewInt(1 << 0)
 	listBatchesResponseFieldNextPageToken = big.NewInt(1 << 1)
 )
 
+// Response to a request to list batches.
 type ListBatchesResponse struct {
 	// The batches that belong to the authenticated user.
 	Batches []*Batch `json:"batches,omitempty" url:"batches,omitempty"`
@@ -676,10 +684,12 @@ func (l *ListBatchesResponse) GetExtraProperties() map[string]interface{} {
 }
 
 func (l *ListBatchesResponse) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetBatches sets the Batches field and marks it as non-optional;

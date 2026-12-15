@@ -10,7 +10,6 @@ import (
 	time "time"
 )
 
-// The base model used for fine-tuning.
 var (
 	baseModelFieldName     = big.NewInt(1 << 0)
 	baseModelFieldVersion  = big.NewInt(1 << 1)
@@ -18,6 +17,7 @@ var (
 	baseModelFieldStrategy = big.NewInt(1 << 3)
 )
 
+// The base model used for fine-tuning.
 type BaseModel struct {
 	// The name of the base model.
 	Name *string `json:"name,omitempty" url:"name,omitempty"`
@@ -71,10 +71,12 @@ func (b *BaseModel) GetExtraProperties() map[string]interface{} {
 }
 
 func (b *BaseModel) require(field *big.Int) {
-	if b.explicitFields == nil {
-		b.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if b.explicitFields != nil {
+		next.Set(b.explicitFields)
 	}
-	b.explicitFields.Or(b.explicitFields, field)
+	next.Or(next, field)
+	b.explicitFields = next
 }
 
 // SetName sets the Name field and marks it as non-optional;
@@ -185,11 +187,11 @@ func (b BaseType) Ptr() *BaseType {
 	return &b
 }
 
-// Response to request to create a fine-tuned model.
 var (
 	createFinetunedModelResponseFieldFinetunedModel = big.NewInt(1 << 0)
 )
 
+// Response to request to create a fine-tuned model.
 type CreateFinetunedModelResponse struct {
 	// Information about the fine-tuned model.
 	FinetunedModel *FinetunedModel `json:"finetuned_model,omitempty" url:"finetuned_model,omitempty"`
@@ -216,10 +218,12 @@ func (c *CreateFinetunedModelResponse) GetExtraProperties() map[string]interface
 }
 
 func (c *CreateFinetunedModelResponse) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetFinetunedModel sets the FinetunedModel field and marks it as non-optional;
@@ -274,13 +278,13 @@ func (c *CreateFinetunedModelResponse) String() string {
 // Response to request to delete a fine-tuned model.
 type DeleteFinetunedModelResponse = map[string]any
 
-// A change in status of a fine-tuned model.
 var (
 	eventFieldUserId    = big.NewInt(1 << 0)
 	eventFieldStatus    = big.NewInt(1 << 1)
 	eventFieldCreatedAt = big.NewInt(1 << 2)
 )
 
+// A change in status of a fine-tuned model.
 type Event struct {
 	// ID of the user who initiated the event. Empty if initiated by the system.
 	UserId *string `json:"user_id,omitempty" url:"user_id,omitempty"`
@@ -325,10 +329,12 @@ func (e *Event) GetExtraProperties() map[string]interface{} {
 }
 
 func (e *Event) require(field *big.Int) {
-	if e.explicitFields == nil {
-		e.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
 	}
-	e.explicitFields.Or(e.explicitFields, field)
+	next.Or(next, field)
+	e.explicitFields = next
 }
 
 // SetUserId sets the UserId field and marks it as non-optional;
@@ -402,7 +408,6 @@ func (e *Event) String() string {
 	return fmt.Sprintf("%#v", e)
 }
 
-// This resource represents a fine-tuned model.
 var (
 	finetunedModelFieldId             = big.NewInt(1 << 0)
 	finetunedModelFieldName           = big.NewInt(1 << 1)
@@ -416,6 +421,7 @@ var (
 	finetunedModelFieldLastUsed       = big.NewInt(1 << 9)
 )
 
+// This resource represents a fine-tuned model.
 type FinetunedModel struct {
 	// read-only. FinetunedModel ID.
 	Id *string `json:"id,omitempty" url:"id,omitempty"`
@@ -523,10 +529,12 @@ func (f *FinetunedModel) GetExtraProperties() map[string]interface{} {
 }
 
 func (f *FinetunedModel) require(field *big.Int) {
-	if f.explicitFields == nil {
-		f.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if f.explicitFields != nil {
+		next.Set(f.explicitFields)
 	}
-	f.explicitFields.Or(f.explicitFields, field)
+	next.Or(next, field)
+	f.explicitFields = next
 }
 
 // SetId sets the Id field and marks it as non-optional;
@@ -661,11 +669,11 @@ func (f *FinetunedModel) String() string {
 	return fmt.Sprintf("%#v", f)
 }
 
-// Response to a request to get a fine-tuned model.
 var (
 	getFinetunedModelResponseFieldFinetunedModel = big.NewInt(1 << 0)
 )
 
+// Response to a request to get a fine-tuned model.
 type GetFinetunedModelResponse struct {
 	// Information about the fine-tuned model.
 	FinetunedModel *FinetunedModel `json:"finetuned_model,omitempty" url:"finetuned_model,omitempty"`
@@ -692,10 +700,12 @@ func (g *GetFinetunedModelResponse) GetExtraProperties() map[string]interface{} 
 }
 
 func (g *GetFinetunedModelResponse) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetFinetunedModel sets the FinetunedModel field and marks it as non-optional;
@@ -747,7 +757,6 @@ func (g *GetFinetunedModelResponse) String() string {
 	return fmt.Sprintf("%#v", g)
 }
 
-// The fine-tuning hyperparameters.
 var (
 	hyperparametersFieldEarlyStoppingPatience  = big.NewInt(1 << 0)
 	hyperparametersFieldEarlyStoppingThreshold = big.NewInt(1 << 1)
@@ -759,6 +768,7 @@ var (
 	hyperparametersFieldLoraTargetModules      = big.NewInt(1 << 7)
 )
 
+// The fine-tuning hyperparameters.
 type Hyperparameters struct {
 	// Stops training if the loss metric does not improve beyond the value of
 	// `early_stopping_threshold` after this many times of evaluation.
@@ -852,10 +862,12 @@ func (h *Hyperparameters) GetExtraProperties() map[string]interface{} {
 }
 
 func (h *Hyperparameters) require(field *big.Int) {
-	if h.explicitFields == nil {
-		h.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if h.explicitFields != nil {
+		next.Set(h.explicitFields)
 	}
-	h.explicitFields.Or(h.explicitFields, field)
+	next.Or(next, field)
+	h.explicitFields = next
 }
 
 // SetEarlyStoppingPatience sets the EarlyStoppingPatience field and marks it as non-optional;
@@ -956,13 +968,13 @@ func (h *Hyperparameters) String() string {
 	return fmt.Sprintf("%#v", h)
 }
 
-// Response to a request to list events of a fine-tuned model.
 var (
 	listEventsResponseFieldEvents        = big.NewInt(1 << 0)
 	listEventsResponseFieldNextPageToken = big.NewInt(1 << 1)
 	listEventsResponseFieldTotalSize     = big.NewInt(1 << 2)
 )
 
+// Response to a request to list events of a fine-tuned model.
 type ListEventsResponse struct {
 	// List of events for the fine-tuned model.
 	Events []*Event `json:"events,omitempty" url:"events,omitempty"`
@@ -1008,10 +1020,12 @@ func (l *ListEventsResponse) GetExtraProperties() map[string]interface{} {
 }
 
 func (l *ListEventsResponse) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetEvents sets the Events field and marks it as non-optional;
@@ -1077,13 +1091,13 @@ func (l *ListEventsResponse) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// Response to a request to list fine-tuned models.
 var (
 	listFinetunedModelsResponseFieldFinetunedModels = big.NewInt(1 << 0)
 	listFinetunedModelsResponseFieldNextPageToken   = big.NewInt(1 << 1)
 	listFinetunedModelsResponseFieldTotalSize       = big.NewInt(1 << 2)
 )
 
+// Response to a request to list fine-tuned models.
 type ListFinetunedModelsResponse struct {
 	// List of fine-tuned models matching the request.
 	FinetunedModels []*FinetunedModel `json:"finetuned_models,omitempty" url:"finetuned_models,omitempty"`
@@ -1129,10 +1143,12 @@ func (l *ListFinetunedModelsResponse) GetExtraProperties() map[string]interface{
 }
 
 func (l *ListFinetunedModelsResponse) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetFinetunedModels sets the FinetunedModels field and marks it as non-optional;
@@ -1198,12 +1214,12 @@ func (l *ListFinetunedModelsResponse) String() string {
 	return fmt.Sprintf("%#v", l)
 }
 
-// Response to a request to list training-step metrics of a fine-tuned model.
 var (
 	listTrainingStepMetricsResponseFieldStepMetrics   = big.NewInt(1 << 0)
 	listTrainingStepMetricsResponseFieldNextPageToken = big.NewInt(1 << 1)
 )
 
+// Response to a request to list training-step metrics of a fine-tuned model.
 type ListTrainingStepMetricsResponse struct {
 	// The metrics for each step the evaluation was run on.
 	StepMetrics []*TrainingStepMetrics `json:"step_metrics,omitempty" url:"step_metrics,omitempty"`
@@ -1240,10 +1256,12 @@ func (l *ListTrainingStepMetricsResponse) GetExtraProperties() map[string]interf
 }
 
 func (l *ListTrainingStepMetricsResponse) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetStepMetrics sets the StepMetrics field and marks it as non-optional;
@@ -1336,7 +1354,6 @@ func (l LoraTargetModules) Ptr() *LoraTargetModules {
 	return &l
 }
 
-// The configuration used for fine-tuning.
 var (
 	settingsFieldBaseModel       = big.NewInt(1 << 0)
 	settingsFieldDatasetId       = big.NewInt(1 << 1)
@@ -1345,6 +1362,7 @@ var (
 	settingsFieldWandb           = big.NewInt(1 << 4)
 )
 
+// The configuration used for fine-tuning.
 type Settings struct {
 	// The base model to fine-tune.
 	BaseModel *BaseModel `json:"base_model" url:"base_model"`
@@ -1407,10 +1425,12 @@ func (s *Settings) GetExtraProperties() map[string]interface{} {
 }
 
 func (s *Settings) require(field *big.Int) {
-	if s.explicitFields == nil {
-		s.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if s.explicitFields != nil {
+		next.Set(s.explicitFields)
 	}
-	s.explicitFields.Or(s.explicitFields, field)
+	next.Or(next, field)
+	s.explicitFields = next
 }
 
 // SetBaseModel sets the BaseModel field and marks it as non-optional;
@@ -1574,13 +1594,13 @@ func (s Strategy) Ptr() *Strategy {
 	return &s
 }
 
-// The evaluation metrics at a given step of the training of a fine-tuned model.
 var (
 	trainingStepMetricsFieldCreatedAt  = big.NewInt(1 << 0)
 	trainingStepMetricsFieldStepNumber = big.NewInt(1 << 1)
 	trainingStepMetricsFieldMetrics    = big.NewInt(1 << 2)
 )
 
+// The evaluation metrics at a given step of the training of a fine-tuned model.
 type TrainingStepMetrics struct {
 	// Creation timestamp.
 	CreatedAt *time.Time `json:"created_at,omitempty" url:"created_at,omitempty"`
@@ -1625,10 +1645,12 @@ func (t *TrainingStepMetrics) GetExtraProperties() map[string]interface{} {
 }
 
 func (t *TrainingStepMetrics) require(field *big.Int) {
-	if t.explicitFields == nil {
-		t.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if t.explicitFields != nil {
+		next.Set(t.explicitFields)
 	}
-	t.explicitFields.Or(t.explicitFields, field)
+	next.Or(next, field)
+	t.explicitFields = next
 }
 
 // SetCreatedAt sets the CreatedAt field and marks it as non-optional;
@@ -1702,11 +1724,11 @@ func (t *TrainingStepMetrics) String() string {
 	return fmt.Sprintf("%#v", t)
 }
 
-// Response to a request to update a fine-tuned model.
 var (
 	updateFinetunedModelResponseFieldFinetunedModel = big.NewInt(1 << 0)
 )
 
+// Response to a request to update a fine-tuned model.
 type UpdateFinetunedModelResponse struct {
 	// Information about the fine-tuned model.
 	FinetunedModel *FinetunedModel `json:"finetuned_model,omitempty" url:"finetuned_model,omitempty"`
@@ -1733,10 +1755,12 @@ func (u *UpdateFinetunedModelResponse) GetExtraProperties() map[string]interface
 }
 
 func (u *UpdateFinetunedModelResponse) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetFinetunedModel sets the FinetunedModel field and marks it as non-optional;
@@ -1788,13 +1812,13 @@ func (u *UpdateFinetunedModelResponse) String() string {
 	return fmt.Sprintf("%#v", u)
 }
 
-// The Weights & Biases configuration.
 var (
 	wandbConfigFieldProject = big.NewInt(1 << 0)
 	wandbConfigFieldApiKey  = big.NewInt(1 << 1)
 	wandbConfigFieldEntity  = big.NewInt(1 << 2)
 )
 
+// The Weights & Biases configuration.
 type WandbConfig struct {
 	// The WandB project name to be used during training.
 	Project string `json:"project" url:"project"`
@@ -1839,10 +1863,12 @@ func (w *WandbConfig) GetExtraProperties() map[string]interface{} {
 }
 
 func (w *WandbConfig) require(field *big.Int) {
-	if w.explicitFields == nil {
-		w.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if w.explicitFields != nil {
+		next.Set(w.explicitFields)
 	}
-	w.explicitFields.Or(w.explicitFields, field)
+	next.Or(next, field)
+	w.explicitFields = next
 }
 
 // SetProject sets the Project field and marks it as non-optional;

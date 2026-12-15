@@ -21,7 +21,7 @@ func VerifyRequestCount(
 	testId string,
 	method string,
 	urlPath string,
-	queryParams map[string]string,
+	queryParams map[string]any,
 	expected int,
 ) {
 	wiremockURL := os.Getenv("WIREMOCK_URL")
@@ -46,9 +46,23 @@ func VerifyRequestCount(
 			}
 			reqBody.WriteString(`"`)
 			reqBody.WriteString(key)
-			reqBody.WriteString(`":{"equalTo":"`)
-			reqBody.WriteString(value)
-			reqBody.WriteString(`"}`)
+			switch v := value.(type) {
+			case string:
+				reqBody.WriteString(`":{"equalTo":"`)
+				reqBody.WriteString(v)
+				reqBody.WriteString(`"}`)
+			case []string:
+				reqBody.WriteString(`":{"hasExactly":[`)
+				for i, item := range v {
+					if i > 0 {
+						reqBody.WriteString(",")
+					}
+					reqBody.WriteString(`{"equalTo":"`)
+					reqBody.WriteString(item)
+					reqBody.WriteString(`"}`)
+				}
+				reqBody.WriteString(`]}`)
+			}
 			first = false
 		}
 		reqBody.WriteString("}")
@@ -91,7 +105,7 @@ func TestConnectorsListWithWireMock(
 	)
 
 	require.NoError(t, invocationErr, "Client method call should succeed")
-	VerifyRequestCount(t, "TestConnectorsListWithWireMock", "GET", "/v1/connectors", map[string]string{"limit": "1.1", "offset": "1.1"}, 1)
+	VerifyRequestCount(t, "TestConnectorsListWithWireMock", "GET", "/v1/connectors", map[string]interface{}{"limit": "1.1", "offset": "1.1"}, 1)
 }
 
 func TestConnectorsCreateWithWireMock(
@@ -218,5 +232,5 @@ func TestConnectorsOAuthAuthorizeWithWireMock(
 	)
 
 	require.NoError(t, invocationErr, "Client method call should succeed")
-	VerifyRequestCount(t, "TestConnectorsOAuthAuthorizeWithWireMock", "POST", "/v1/connectors/id/oauth/authorize", map[string]string{"after_token_redirect": "after_token_redirect"}, 1)
+	VerifyRequestCount(t, "TestConnectorsOAuthAuthorizeWithWireMock", "POST", "/v1/connectors/id/oauth/authorize", map[string]interface{}{"after_token_redirect": "after_token_redirect"}, 1)
 }

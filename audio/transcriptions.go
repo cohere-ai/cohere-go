@@ -12,29 +12,159 @@ import (
 
 type TranscriptionsCreateRequest struct {
 	File io.Reader `json:"-" url:"-"`
-	// ID of the model to use.
+	// ID of one of the available [Cohere Transcribe models](https://docs.cohere.com/docs/transcribe).
 	Model string `json:"model" url:"-"`
-	// The language of the input audio, supplied in [ISO-639-1](https://en.wikipedia.org/wiki/List_of_ISO_639_language_codes) format.
+	// The language of the input audio, supplied in [ISO-639-1](https://en.wikipedia.org/wiki/List_of_ISO_639_language_codes) format. Set to `auto` to let the model detect the language. `auto` is only supported by `cohere-transcribe-2.0`, `cohere-transcribe-2.0-nano`, and newer models.
 	Language string `json:"language" url:"-"`
 	// The sampling temperature, between 0 and 1. Higher values like 0.8 make the output more random, while lower values like 0.2 make it more focused and deterministic.
 	Temperature *float64 `json:"temperature,omitempty" url:"-"`
+	// The format of the response. `json` returns only the transcribed text. `verbose_json` also returns the audio duration, the language, and, when requested with `timestamp_granularities`, word-level timestamps. `verbose_json` is only supported by `cohere-transcribe-2.0`, `cohere-transcribe-2.0-nano`, and newer models.
+	ResponseFormat *AudioTranscriptionsCreateRequestResponseFormat `json:"response_format,omitempty" url:"-"`
+	// The timestamp granularities to populate for this transcription. `response_format` must be set to `verbose_json` to use timestamp granularities. Only `word` is supported. Only supported by `cohere-transcribe-2.0`, `cohere-transcribe-2.0-nano`, and newer models.
+	TimestampGranularities []string `json:"timestamp_granularities[],omitempty" url:"-"`
+	// Controls whether disfluencies such as filler words and repetitions are kept. `verbatim` keeps them, `clean` removes them. Only supported by `cohere-transcribe-2.0`, `cohere-transcribe-2.0-nano`, and newer models. Earlier models such as `cohere-transcribe-03-2026` return an error when `clean` is set.
+	TranscriptMode *AudioTranscriptionsCreateRequestTranscriptMode `json:"transcript_mode,omitempty" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
 }
 
 func (t *TranscriptionsCreateRequest) require(field *big.Int) {
-	if t.explicitFields == nil {
-		t.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if t.explicitFields != nil {
+		next.Set(t.explicitFields)
 	}
-	t.explicitFields.Or(t.explicitFields, field)
+	next.Or(next, field)
+	t.explicitFields = next
 }
 
 var (
-	audioTranscriptionsCreateResponseFieldText = big.NewInt(1 << 0)
+	audioTranscriptionWordFieldWord  = big.NewInt(1 << 0)
+	audioTranscriptionWordFieldStart = big.NewInt(1 << 1)
+	audioTranscriptionWordFieldEnd   = big.NewInt(1 << 2)
 )
 
-type AudioTranscriptionsCreateResponse struct {
+type AudioTranscriptionWord struct {
+	// The text of the word.
+	Word string `json:"word" url:"word"`
+	// The start time of the word in seconds.
+	Start float64 `json:"start" url:"start"`
+	// The end time of the word in seconds.
+	End float64 `json:"end" url:"end"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (a *AudioTranscriptionWord) GetWord() string {
+	if a == nil {
+		return ""
+	}
+	return a.Word
+}
+
+func (a *AudioTranscriptionWord) GetStart() float64 {
+	if a == nil {
+		return 0
+	}
+	return a.Start
+}
+
+func (a *AudioTranscriptionWord) GetEnd() float64 {
+	if a == nil {
+		return 0
+	}
+	return a.End
+}
+
+func (a *AudioTranscriptionWord) GetExtraProperties() map[string]interface{} {
+	if a == nil {
+		return nil
+	}
+	return a.extraProperties
+}
+
+func (a *AudioTranscriptionWord) require(field *big.Int) {
+	next := new(big.Int)
+	if a.explicitFields != nil {
+		next.Set(a.explicitFields)
+	}
+	next.Or(next, field)
+	a.explicitFields = next
+}
+
+// SetWord sets the Word field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AudioTranscriptionWord) SetWord(word string) {
+	a.Word = word
+	a.require(audioTranscriptionWordFieldWord)
+}
+
+// SetStart sets the Start field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AudioTranscriptionWord) SetStart(start float64) {
+	a.Start = start
+	a.require(audioTranscriptionWordFieldStart)
+}
+
+// SetEnd sets the End field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AudioTranscriptionWord) SetEnd(end float64) {
+	a.End = end
+	a.require(audioTranscriptionWordFieldEnd)
+}
+
+func (a *AudioTranscriptionWord) UnmarshalJSON(data []byte) error {
+	type unmarshaler AudioTranscriptionWord
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*a = AudioTranscriptionWord(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *a)
+	if err != nil {
+		return err
+	}
+	a.extraProperties = extraProperties
+	a.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (a *AudioTranscriptionWord) MarshalJSON() ([]byte, error) {
+	type embed AudioTranscriptionWord
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*a),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, a.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (a *AudioTranscriptionWord) String() string {
+	if a == nil {
+		return "<nil>"
+	}
+	if len(a.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(a.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(a); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", a)
+}
+
+var (
+	audioTranscriptionsCreateJsonResponseFieldText = big.NewInt(1 << 0)
+)
+
+// Returned when `response_format` is `json` or unset.
+type AudioTranscriptionsCreateJsonResponse struct {
 	// The transcribed text.
 	Text string `json:"text" url:"text"`
 
@@ -45,41 +175,43 @@ type AudioTranscriptionsCreateResponse struct {
 	rawJSON         json.RawMessage
 }
 
-func (a *AudioTranscriptionsCreateResponse) GetText() string {
+func (a *AudioTranscriptionsCreateJsonResponse) GetText() string {
 	if a == nil {
 		return ""
 	}
 	return a.Text
 }
 
-func (a *AudioTranscriptionsCreateResponse) GetExtraProperties() map[string]interface{} {
+func (a *AudioTranscriptionsCreateJsonResponse) GetExtraProperties() map[string]interface{} {
 	if a == nil {
 		return nil
 	}
 	return a.extraProperties
 }
 
-func (a *AudioTranscriptionsCreateResponse) require(field *big.Int) {
-	if a.explicitFields == nil {
-		a.explicitFields = big.NewInt(0)
+func (a *AudioTranscriptionsCreateJsonResponse) require(field *big.Int) {
+	next := new(big.Int)
+	if a.explicitFields != nil {
+		next.Set(a.explicitFields)
 	}
-	a.explicitFields.Or(a.explicitFields, field)
+	next.Or(next, field)
+	a.explicitFields = next
 }
 
 // SetText sets the Text field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (a *AudioTranscriptionsCreateResponse) SetText(text string) {
+func (a *AudioTranscriptionsCreateJsonResponse) SetText(text string) {
 	a.Text = text
-	a.require(audioTranscriptionsCreateResponseFieldText)
+	a.require(audioTranscriptionsCreateJsonResponseFieldText)
 }
 
-func (a *AudioTranscriptionsCreateResponse) UnmarshalJSON(data []byte) error {
-	type unmarshaler AudioTranscriptionsCreateResponse
+func (a *AudioTranscriptionsCreateJsonResponse) UnmarshalJSON(data []byte) error {
+	type unmarshaler AudioTranscriptionsCreateJsonResponse
 	var value unmarshaler
 	if err := json.Unmarshal(data, &value); err != nil {
 		return err
 	}
-	*a = AudioTranscriptionsCreateResponse(value)
+	*a = AudioTranscriptionsCreateJsonResponse(value)
 	extraProperties, err := internal.ExtractExtraProperties(data, *a)
 	if err != nil {
 		return err
@@ -89,8 +221,8 @@ func (a *AudioTranscriptionsCreateResponse) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-func (a *AudioTranscriptionsCreateResponse) MarshalJSON() ([]byte, error) {
-	type embed AudioTranscriptionsCreateResponse
+func (a *AudioTranscriptionsCreateJsonResponse) MarshalJSON() ([]byte, error) {
+	type embed AudioTranscriptionsCreateJsonResponse
 	var marshaler = struct {
 		embed
 	}{
@@ -100,7 +232,305 @@ func (a *AudioTranscriptionsCreateResponse) MarshalJSON() ([]byte, error) {
 	return json.Marshal(explicitMarshaler)
 }
 
-func (a *AudioTranscriptionsCreateResponse) String() string {
+func (a *AudioTranscriptionsCreateJsonResponse) String() string {
+	if a == nil {
+		return "<nil>"
+	}
+	if len(a.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(a.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(a); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", a)
+}
+
+// The format of the response. `json` returns only the transcribed text. `verbose_json` also returns the audio duration, the language, and, when requested with `timestamp_granularities`, word-level timestamps. `verbose_json` is only supported by `cohere-transcribe-2.0`, `cohere-transcribe-2.0-nano`, and newer models.
+type AudioTranscriptionsCreateRequestResponseFormat string
+
+const (
+	AudioTranscriptionsCreateRequestResponseFormatJson        AudioTranscriptionsCreateRequestResponseFormat = "json"
+	AudioTranscriptionsCreateRequestResponseFormatVerboseJson AudioTranscriptionsCreateRequestResponseFormat = "verbose_json"
+)
+
+func NewAudioTranscriptionsCreateRequestResponseFormatFromString(s string) (AudioTranscriptionsCreateRequestResponseFormat, error) {
+	switch s {
+	case "json":
+		return AudioTranscriptionsCreateRequestResponseFormatJson, nil
+	case "verbose_json":
+		return AudioTranscriptionsCreateRequestResponseFormatVerboseJson, nil
+	}
+	var t AudioTranscriptionsCreateRequestResponseFormat
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (a AudioTranscriptionsCreateRequestResponseFormat) Ptr() *AudioTranscriptionsCreateRequestResponseFormat {
+	return &a
+}
+
+// Controls whether disfluencies such as filler words and repetitions are kept. `verbatim` keeps them, `clean` removes them. Only supported by `cohere-transcribe-2.0`, `cohere-transcribe-2.0-nano`, and newer models. Earlier models such as `cohere-transcribe-03-2026` return an error when `clean` is set.
+type AudioTranscriptionsCreateRequestTranscriptMode string
+
+const (
+	AudioTranscriptionsCreateRequestTranscriptModeVerbatim AudioTranscriptionsCreateRequestTranscriptMode = "verbatim"
+	AudioTranscriptionsCreateRequestTranscriptModeClean    AudioTranscriptionsCreateRequestTranscriptMode = "clean"
+)
+
+func NewAudioTranscriptionsCreateRequestTranscriptModeFromString(s string) (AudioTranscriptionsCreateRequestTranscriptMode, error) {
+	switch s {
+	case "verbatim":
+		return AudioTranscriptionsCreateRequestTranscriptModeVerbatim, nil
+	case "clean":
+		return AudioTranscriptionsCreateRequestTranscriptModeClean, nil
+	}
+	var t AudioTranscriptionsCreateRequestTranscriptMode
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (a AudioTranscriptionsCreateRequestTranscriptMode) Ptr() *AudioTranscriptionsCreateRequestTranscriptMode {
+	return &a
+}
+
+type AudioTranscriptionsCreateResponse struct {
+	// Returned when `response_format` is `verbose_json`.
+	AudioTranscriptionsCreateVerboseResponse *AudioTranscriptionsCreateVerboseResponse
+	// Returned when `response_format` is `json` or unset.
+	AudioTranscriptionsCreateJsonResponse *AudioTranscriptionsCreateJsonResponse
+
+	typ string
+}
+
+func (a *AudioTranscriptionsCreateResponse) GetAudioTranscriptionsCreateVerboseResponse() *AudioTranscriptionsCreateVerboseResponse {
+	if a == nil {
+		return nil
+	}
+	return a.AudioTranscriptionsCreateVerboseResponse
+}
+
+func (a *AudioTranscriptionsCreateResponse) GetAudioTranscriptionsCreateJsonResponse() *AudioTranscriptionsCreateJsonResponse {
+	if a == nil {
+		return nil
+	}
+	return a.AudioTranscriptionsCreateJsonResponse
+}
+
+func (a *AudioTranscriptionsCreateResponse) UnmarshalJSON(data []byte) error {
+	if internal.MatchesObjectKeys(data, []string{"text", "duration", "language", "segments", "words"}, []string{"text", "duration", "language", "segments"}) {
+		valueAudioTranscriptionsCreateVerboseResponse := new(AudioTranscriptionsCreateVerboseResponse)
+		if err := json.Unmarshal(data, &valueAudioTranscriptionsCreateVerboseResponse); err == nil {
+			a.typ = "AudioTranscriptionsCreateVerboseResponse"
+			a.AudioTranscriptionsCreateVerboseResponse = valueAudioTranscriptionsCreateVerboseResponse
+			return nil
+		}
+	}
+	if internal.MatchesObjectKeys(data, []string{"text"}, []string{"text"}) {
+		valueAudioTranscriptionsCreateJsonResponse := new(AudioTranscriptionsCreateJsonResponse)
+		if err := json.Unmarshal(data, &valueAudioTranscriptionsCreateJsonResponse); err == nil {
+			a.typ = "AudioTranscriptionsCreateJsonResponse"
+			a.AudioTranscriptionsCreateJsonResponse = valueAudioTranscriptionsCreateJsonResponse
+			return nil
+		}
+	}
+	if internal.HasObjectKeys(data, []string{"text", "duration", "language", "segments"}) {
+		valueAudioTranscriptionsCreateVerboseResponse := new(AudioTranscriptionsCreateVerboseResponse)
+		if err := json.Unmarshal(data, &valueAudioTranscriptionsCreateVerboseResponse); err == nil {
+			a.typ = "AudioTranscriptionsCreateVerboseResponse"
+			a.AudioTranscriptionsCreateVerboseResponse = valueAudioTranscriptionsCreateVerboseResponse
+			return nil
+		}
+	}
+	if internal.HasObjectKeys(data, []string{"text"}) {
+		valueAudioTranscriptionsCreateJsonResponse := new(AudioTranscriptionsCreateJsonResponse)
+		if err := json.Unmarshal(data, &valueAudioTranscriptionsCreateJsonResponse); err == nil {
+			a.typ = "AudioTranscriptionsCreateJsonResponse"
+			a.AudioTranscriptionsCreateJsonResponse = valueAudioTranscriptionsCreateJsonResponse
+			return nil
+		}
+	}
+	valueAudioTranscriptionsCreateVerboseResponse := new(AudioTranscriptionsCreateVerboseResponse)
+	if err := json.Unmarshal(data, &valueAudioTranscriptionsCreateVerboseResponse); err == nil {
+		a.typ = "AudioTranscriptionsCreateVerboseResponse"
+		a.AudioTranscriptionsCreateVerboseResponse = valueAudioTranscriptionsCreateVerboseResponse
+		return nil
+	}
+	valueAudioTranscriptionsCreateJsonResponse := new(AudioTranscriptionsCreateJsonResponse)
+	if err := json.Unmarshal(data, &valueAudioTranscriptionsCreateJsonResponse); err == nil {
+		a.typ = "AudioTranscriptionsCreateJsonResponse"
+		a.AudioTranscriptionsCreateJsonResponse = valueAudioTranscriptionsCreateJsonResponse
+		return nil
+	}
+	return fmt.Errorf("%s cannot be deserialized as a %T", data, a)
+}
+
+func (a AudioTranscriptionsCreateResponse) MarshalJSON() ([]byte, error) {
+	if a.typ == "AudioTranscriptionsCreateVerboseResponse" || a.AudioTranscriptionsCreateVerboseResponse != nil {
+		return json.Marshal(a.AudioTranscriptionsCreateVerboseResponse)
+	}
+	if a.typ == "AudioTranscriptionsCreateJsonResponse" || a.AudioTranscriptionsCreateJsonResponse != nil {
+		return json.Marshal(a.AudioTranscriptionsCreateJsonResponse)
+	}
+	return nil, fmt.Errorf("type %T does not include a non-empty union type", a)
+}
+
+type AudioTranscriptionsCreateResponseVisitor interface {
+	VisitAudioTranscriptionsCreateVerboseResponse(*AudioTranscriptionsCreateVerboseResponse) error
+	VisitAudioTranscriptionsCreateJsonResponse(*AudioTranscriptionsCreateJsonResponse) error
+}
+
+func (a *AudioTranscriptionsCreateResponse) Accept(visitor AudioTranscriptionsCreateResponseVisitor) error {
+	if a.typ == "AudioTranscriptionsCreateVerboseResponse" || a.AudioTranscriptionsCreateVerboseResponse != nil {
+		return visitor.VisitAudioTranscriptionsCreateVerboseResponse(a.AudioTranscriptionsCreateVerboseResponse)
+	}
+	if a.typ == "AudioTranscriptionsCreateJsonResponse" || a.AudioTranscriptionsCreateJsonResponse != nil {
+		return visitor.VisitAudioTranscriptionsCreateJsonResponse(a.AudioTranscriptionsCreateJsonResponse)
+	}
+	return fmt.Errorf("type %T does not include a non-empty union type", a)
+}
+
+var (
+	audioTranscriptionsCreateVerboseResponseFieldText     = big.NewInt(1 << 0)
+	audioTranscriptionsCreateVerboseResponseFieldDuration = big.NewInt(1 << 1)
+	audioTranscriptionsCreateVerboseResponseFieldLanguage = big.NewInt(1 << 2)
+	audioTranscriptionsCreateVerboseResponseFieldSegments = big.NewInt(1 << 3)
+	audioTranscriptionsCreateVerboseResponseFieldWords    = big.NewInt(1 << 4)
+)
+
+// Returned when `response_format` is `verbose_json`.
+type AudioTranscriptionsCreateVerboseResponse struct {
+	// The transcribed text.
+	Text string `json:"text" url:"text"`
+	// The duration of the input audio in seconds.
+	Duration float64 `json:"duration" url:"duration"`
+	// The `language` value from the request, for example `auto`.
+	Language string `json:"language" url:"language"`
+	// Always an empty list. Segment-level timestamps are not supported.
+	Segments []map[string]any `json:"segments" url:"segments"`
+	// The start and end time of each word. Returned when `timestamp_granularities` includes `word`.
+	Words []*AudioTranscriptionWord `json:"words,omitempty" url:"words,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (a *AudioTranscriptionsCreateVerboseResponse) GetText() string {
+	if a == nil {
+		return ""
+	}
+	return a.Text
+}
+
+func (a *AudioTranscriptionsCreateVerboseResponse) GetDuration() float64 {
+	if a == nil {
+		return 0
+	}
+	return a.Duration
+}
+
+func (a *AudioTranscriptionsCreateVerboseResponse) GetLanguage() string {
+	if a == nil {
+		return ""
+	}
+	return a.Language
+}
+
+func (a *AudioTranscriptionsCreateVerboseResponse) GetSegments() []map[string]any {
+	if a == nil {
+		return nil
+	}
+	return a.Segments
+}
+
+func (a *AudioTranscriptionsCreateVerboseResponse) GetWords() []*AudioTranscriptionWord {
+	if a == nil {
+		return nil
+	}
+	return a.Words
+}
+
+func (a *AudioTranscriptionsCreateVerboseResponse) GetExtraProperties() map[string]interface{} {
+	if a == nil {
+		return nil
+	}
+	return a.extraProperties
+}
+
+func (a *AudioTranscriptionsCreateVerboseResponse) require(field *big.Int) {
+	next := new(big.Int)
+	if a.explicitFields != nil {
+		next.Set(a.explicitFields)
+	}
+	next.Or(next, field)
+	a.explicitFields = next
+}
+
+// SetText sets the Text field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AudioTranscriptionsCreateVerboseResponse) SetText(text string) {
+	a.Text = text
+	a.require(audioTranscriptionsCreateVerboseResponseFieldText)
+}
+
+// SetDuration sets the Duration field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AudioTranscriptionsCreateVerboseResponse) SetDuration(duration float64) {
+	a.Duration = duration
+	a.require(audioTranscriptionsCreateVerboseResponseFieldDuration)
+}
+
+// SetLanguage sets the Language field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AudioTranscriptionsCreateVerboseResponse) SetLanguage(language string) {
+	a.Language = language
+	a.require(audioTranscriptionsCreateVerboseResponseFieldLanguage)
+}
+
+// SetSegments sets the Segments field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AudioTranscriptionsCreateVerboseResponse) SetSegments(segments []map[string]any) {
+	a.Segments = segments
+	a.require(audioTranscriptionsCreateVerboseResponseFieldSegments)
+}
+
+// SetWords sets the Words field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AudioTranscriptionsCreateVerboseResponse) SetWords(words []*AudioTranscriptionWord) {
+	a.Words = words
+	a.require(audioTranscriptionsCreateVerboseResponseFieldWords)
+}
+
+func (a *AudioTranscriptionsCreateVerboseResponse) UnmarshalJSON(data []byte) error {
+	type unmarshaler AudioTranscriptionsCreateVerboseResponse
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*a = AudioTranscriptionsCreateVerboseResponse(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *a)
+	if err != nil {
+		return err
+	}
+	a.extraProperties = extraProperties
+	a.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (a *AudioTranscriptionsCreateVerboseResponse) MarshalJSON() ([]byte, error) {
+	type embed AudioTranscriptionsCreateVerboseResponse
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*a),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, a.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (a *AudioTranscriptionsCreateVerboseResponse) String() string {
 	if a == nil {
 		return "<nil>"
 	}
